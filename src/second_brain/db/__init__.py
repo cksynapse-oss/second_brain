@@ -1,18 +1,5 @@
-"""Database package."""
+"""Database layer — SQLAlchemy models, session factory, and schema helpers."""
 
-from .models import Base, Concept, DigestRun, Item, LLMExtraction, Surfacing, WeeklyCheck
-from .session import get_db, get_engine, get_session_factory, verify_pgvector
+from second_brain.db.models import Base
 
-__all__ = [
-    "Base",
-    "Concept",
-    "DigestRun",
-    "Item",
-    "LLMExtraction",
-    "Surfacing",
-    "WeeklyCheck",
-    "get_db",
-    "get_engine",
-    "get_session_factory",
-    "verify_pgvector",
-]
+__all__ = ["Base"]

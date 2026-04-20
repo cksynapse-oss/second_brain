@@ -1,86 +1,120 @@
-"""Configuration settings for Second Brain v1."""
+"""Configuration for Second Brain v1.
+
+All config loads from environment variables (via a .env file in dev).
+This module is the single source of truth — no other module reads os.environ.
+"""
+
+from __future__ import annotations
 
 from functools import lru_cache
-from typing import Optional
+from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Application settings loaded from environment variables."""
+    """Application settings, loaded from environment + .env file.
+
+    Invariants worth calling out:
+    - `tau_high` is Optional[float] and defaults to None. During week 1 of the
+      live experiment, tau_high is not yet calibrated; None is the explicit
+      "not yet" signal. The real-time path must treat None as "log, do not send".
+    - `shadow_mode` defaults to True. It is a first-class safety flag: even if
+      tau_high is set, shadow_mode=True prevents outbound messages. Defense in
+      depth — flipping one flag should never accidentally go live.
+    """
 
     model_config = SettingsConfigDict(
-        env_file=".env", env_file_encoding="utf-8", case_sensitive=False
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
     )
 
-    # OpenAI API
-    openai_api_key: str = Field(..., description="OpenAI API key")
+    # ── OpenAI ────────────────────────────────────────────────────────────
+    openai_api_key: SecretStr = Field(
+        ...,
+        description="OpenAI API key. Wrapped in SecretStr so it never appears in logs or repr.",
+    )
 
-    # Twilio (WhatsApp Sandbox)
-    twilio_account_sid: str = Field(..., description="Twilio Account SID")
-    twilio_auth_token: str = Field(..., description="Twilio Auth Token")
+    # ── Twilio (WhatsApp Sandbox) ─────────────────────────────────────────
+    twilio_account_sid: SecretStr = Field(...)
+    twilio_auth_token: SecretStr = Field(...)
     twilio_whatsapp_from: str = Field(
-        "whatsapp:+14155238886", description="Twilio WhatsApp sender number"
+        default="whatsapp:+14155238886",
+        description="Twilio sandbox number, E.164 with whatsapp: prefix.",
+    )
+    twilio_whatsapp_user: str = Field(
+        ...,
+        description="User's own WhatsApp number paired with the sandbox. "
+        "Webhook rejects messages from any other number.",
     )
 
-    # Database
+    # ── Database ──────────────────────────────────────────────────────────
     database_url: str = Field(
-        "postgresql://postgres:postgres@localhost:5432/second_brain",
-        description="PostgreSQL connection URL",
+        default="postgresql+psycopg://postgres:postgres@localhost:5432/second_brain",
+        description="SQLAlchemy URL. Uses psycopg3 driver (postgresql+psycopg://).",
     )
 
-    # App settings
+    # ── Agent behavior ────────────────────────────────────────────────────
     shadow_mode: bool = Field(
-        True, description="Week 1: true; flip to false after calibration"
+        default=True,
+        description="Week 1: True (log-only). Flip to False after calibration.",
     )
-    tau_high: Optional[float] = Field(
-        None, description="Real-time threshold (set after week 1 calibration); None = not yet calibrated"
+    tau_high: float | None = Field(
+        default=None,
+        description="Real-time precision threshold. None during week 1 — "
+        "calibration sets this from labeled shadow data.",
     )
     tau_min: float = Field(
-        0.15, description="Minimum bar for daily digest (conservative default; tune after week 1)"
+        default=0.15,
+        ge=0.0,
+        le=1.0,
+        description="Quiet-day floor for the daily digest. "
+        "Tune after week 1 data; never lower at runtime to force a surfacing.",
     )
-    softmax_temperature: float = Field(1.0, description="Concept assignment temperature")
-
-    # Scheduler
-    daily_digest_hour: int = Field(8, description="Daily digest hour (24h)")
-    daily_digest_minute: int = Field(30, description="Daily digest minute")
-    timezone: str = Field("Asia/Kolkata", description="Timezone for scheduler")
-
-    # Logging
-    log_level: str = Field("INFO", description="Logging level")
-
-    # OpenAI models
-    whisper_model: str = Field("whisper-1", description="Whisper model")
-    embedding_model: str = Field(
-        "text-embedding-3-large", description="Embedding model"
+    softmax_temperature: float = Field(
+        default=1.0,
+        gt=0.0,
+        description="Temperature for concept assignment softmax. "
+        "<1 sharpens distributions, >1 flattens.",
     )
-    embedding_dimensions: int = Field(3072, description="Embedding dimensions")
-    cleanup_model: str = Field("gpt-4o-mini", description="LLM cleanup model")
-    extraction_model: str = Field("gpt-4o-mini", description="LLM extraction model")
-    reason_model: str = Field("gpt-4o", description="LLM reason generation model")
+    realtime_window_days: int = Field(
+        default=30,
+        ge=1,
+        description="How far back the real-time path looks for candidate connections.",
+    )
 
-    # Cost tracking (cents per unit)
-    cost_whisper_per_min: int = Field(
-        6, description="Whisper cost per minute (cents)"
-    )  # $0.006/min
-    cost_embedding_per_million: int = Field(
-        260, description="Embedding cost per 1M tokens (cents)"
-    )  # $0.26/1M
-    cost_gpt4o_mini_per_million: int = Field(
-        60, description="GPT-4o-mini cost per 1M input tokens (cents)"
-    )  # $0.60/1M
-    cost_gpt4o_per_million: int = Field(
-        250, description="GPT-4o cost per 1M input tokens (cents)"
-    )  # $2.50/1M
+    # ── Scheduler ─────────────────────────────────────────────────────────
+    daily_digest_hour: int = Field(default=8, ge=0, le=23)
+    daily_digest_minute: int = Field(default=30, ge=0, le=59)
+    timezone: str = Field(
+        default="Asia/Kolkata",
+        description="IANA timezone name. Used only for scheduling and display; "
+        "storage is always UTC.",
+    )
 
-    @property
-    def embedding_dim(self) -> int:
-        """Return embedding dimension."""
-        return self.embedding_dimensions
+    # ── Models ────────────────────────────────────────────────────────────
+    whisper_model: str = Field(default="whisper-1")
+    embedding_model: str = Field(default="text-embedding-3-large")
+    embedding_dimensions: int = Field(default=3072, ge=1)
+    cleanup_model: str = Field(default="gpt-4o-mini")
+    extraction_model: str = Field(default="gpt-4o-mini")
+    reason_model: str = Field(default="gpt-4o")
+
+    # ── Logging ───────────────────────────────────────────────────────────
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = Field(
+        default="INFO"
+    )
 
 
-@lru_cache
+@lru_cache(maxsize=1)
 def get_settings() -> Settings:
-    """Get cached settings instance."""
-    return Settings()
+    """Return the cached Settings instance.
+
+    Cached because loading parses .env and validates every field. Call this
+    everywhere — never instantiate Settings() directly — so config is consistent
+    across the process and can be overridden in tests via get_settings.cache_clear().
+    """
+    return Settings()  # type: ignore[call-arg]

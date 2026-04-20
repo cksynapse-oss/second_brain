@@ -52,7 +52,7 @@ Two paths, serving different objectives.
 
 **Tiebreaker / quiet day handling.** If no candidate connection exceeds a minimum bar on a given day, the daily digest sends a short status message ("Quiet day — N items captured, nothing strong to surface") rather than forcing a weak connection. This protects the user's trust in the system.
 
-**Threshold calibration.** For week 1 of the live experiment, the real-time path is logging-only. The system computes what it *would* have surfaced but does not send. At the end of week 1, the user labels the week's would-have-fired items as "would have wanted in the moment" vs. "would have been interruption." This labeled data sets τ_high. Week 2 onward, the real-time path activates.
+**Threshold calibration.** For week 1 of the live experiment, the real-time path is logging-only. The system computes what it *would* surface but does not send. At the end of week 1, the user labels the week's would-have-fired items as "would have wanted in the moment" vs. "would have been interruption." This labeled data sets τ_high. Week 2 onward, the real-time path activates.
 
 ## Evaluation Apparatus
 
@@ -60,7 +60,7 @@ Two paths, serving different objectives.
 
 **Weekly honesty check.** Every Sunday for the 30 days, a 5-minute review: count of captures that week, count of surfacings, count of verdicts logged. If any of these is zero for a full week, the experiment is formally paused. The user writes a half-page post-mortem on what broke, and restarts only when the cause is understood.
 
-**Day-30 review.** One calendared hour. The log is pulled, non-trivials counted against the success criterion, and a single-page review written covering: what worked, what didn't, what the embedding-vs-LLM logging revealed, what the concept set would help, what the v2 priorities should be. This one page is the primary deliverable of the experiment and forms the backbone of an eventual public write-up.
+**Day-30 review.** One calendared hour. The log is pulled, non-trivials counted against the success criterion, and a single-page review written covering: what worked, what didn't, what the embedding-vs-LLM logging revealed, what changes to the concept set would help, what the v2 priorities should be. This one page is the primary deliverable of the experiment and forms the backbone of an eventual public write-up.
 
 ## Scope Boundaries (What v1 Is Not)
 
