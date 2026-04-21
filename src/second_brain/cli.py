@@ -37,6 +37,17 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 
+@app.callback()
+def _root() -> None:
+    """Root callback — ensures Typer registers commands as subcommands.
+
+    Without this, a Typer app with a single @app.command() collapses the
+    command into the top-level interface (so `sb` runs the one command and
+    `sb health` errors with 'unexpected extra argument'). The callback,
+    even as a no-op, promotes the app to a command group. Future commands
+    added in later PRs will Just Work.
+    """
+
 _console = Console()
 
 
