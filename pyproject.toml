@@ -74,7 +74,9 @@ select = [
     "TID", # flake8-tidy-imports
 ]
 ignore = [
-    "E501", # line too long — let black handle it
+    "E501",    # line too long — let black handle it
+    "RUF002",  # ambiguous Unicode in docstrings — we write English typography
+    "RUF003",  # ambiguous Unicode in comments — same reasoning
 ]
 
 [tool.ruff.lint.per-file-ignores]
