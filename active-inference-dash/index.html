@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Active Inference Dashboard (v1)</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/src/styles/variables.css" />
+    <link rel="stylesheet" href="/src/styles/sidebar.css" />
+    <link rel="stylesheet" href="/src/styles/reader.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script type="module" src="/src/main.js" defer></script>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <nav id="sidebar">
+      <div class="brand">AI Dashboard</div>
+      <div class="nav-item active" data-target="panel-field-pulse">📡 Field Pulse</div>
+      <div class="nav-item" data-target="panel-research-tracker">🔬 Research Tracker</div>
+      <div class="nav-item" data-target="panel-repo-watch">💻 Repo Watch</div>
+      <div class="nav-item" data-target="panel-my-position">🧭 My Position</div>
+      <div class="nav-item" data-target="panel-network-graph">👥 Network Graph</div>
+      <div class="nav-item" data-target="panel-paradigm-map">📊 Paradigm Map</div>
+      <div class="nav-item" data-target="panel-library">📖 Library</div>
+      <div class="nav-item" data-target="panel-fundamentals">🧮 Fundamentals</div>
+      <div class="nav-item" data-target="panel-events">📅 Events</div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- 1. Field Pulse -->
+      <section id="panel-field-pulse" class="panel">
+        <h2>Field Pulse</h2>
+        <div id="field-pulse-content"></div>
+      </section>
+
+      <!-- 2. Research Tracker -->
+      <section id="panel-research-tracker" class="panel hidden">
+        <h2>Research Tracker</h2>
+        <div id="research-tracker-content"></div>
+      </section>
+
+      <!-- 3. Repo Watch -->
+      <section id="panel-repo-watch" class="panel hidden">
+        <h2>Repo Watch</h2>
+        <div id="repo-watch-content"></div>
+      </section>
+
+      <!-- 4. My Position -->
+      <section id="panel-my-position" class="panel hidden">
+        <h2>My Position</h2>
+        <div id="my-position-content"></div>
+      </section>
+
+      <!-- 5. Network Graph -->
+      <section id="panel-network-graph" class="panel hidden">
+        <h2>Network Graph</h2>
+      </section>
+
+      <!-- 6. Paradigm Map -->
+      <section id="panel-paradigm-map" class="panel hidden">
+        <h2>Paradigm Map</h2>
+      </section>
+
+      <!-- 7. Library -->
+      <section id="panel-library" class="panel hidden">
+        <h2>Library</h2>
+        <div id="library-content"></div>
+      </section>
+
+      <!-- 8. Fundamentals Progress -->
+      <section id="panel-fundamentals" class="panel hidden">
+        <h2>Fundamentals Progress</h2>
+        <div id="fundamentals-content"></div>
+      </section>
+
+      <!-- 9. Events -->
+      <section id="panel-events" class="panel hidden">
+        <h2>Events</h2>
+        <div id="events-content"></div>
+      </section>
+    </main>
+
+    <!-- Universal Reader Modal -->
+    <div id="reader-modal" class="hidden">
+      <div id="reader-header">
+        <div id="reader-title">Universal Reader</div>
+        <button id="reader-close">Close</button>
+      </div>
+      <div id="reader-content">
+        <div id="pdf-canvas-container">
+          <canvas id="pdf-canvas"></canvas>
+          <div id="floating-notes-layer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+:root {
+  /* Sāṅkhya Cybernetics Palette */
+  --basalt-deepest: #0a0a0f;
+  --basalt-slab: #141419;
+  --basalt-edge: #1e1e26;
+  --basalt-surface: #282833;
+
+  --copper-dim: #7a5c3e;
+  --copper-thread: #b8845a;
+  --copper-bright: #d4a574;
+  --copper-flare: #e8c49a;
+
+  --amber-node: #c59a3e;
+  --amber-bright: #e8b84a;
+  --amber-glow: #f5d280;
+
+  --graph-message: #4a7a6a;
+  --graph-factor: #3d5a5a;
+
+  --text-primary: #d4cdc0;
+  --text-secondary: #8a8478;
+  --text-muted: #5a5650;
+  
+  /* Fonts */
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'Inter', 'Roboto', sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--basalt-deepest);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden; /* App-like feel */
+  height: 100vh;
+  width: 100vw;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+}
+
+.placeholder-text {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* Markov Blanket Borders */
+.markov-border {
+  border: 1px solid var(--basalt-edge);
+  transition: border-color 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+.markov-border.active {
+  border-color: var(--copper-thread);
+  box-shadow: 0 0 8px rgba(184, 132, 90, 0.3);
+}
+
+.markov-border.pulse {
+  animation: blanketPulse 2s infinite ease-in-out;
+}
+
+@keyframes blanketPulse {
+  0% { box-shadow: 0 0 2px rgba(184, 132, 90, 0.2); border-color: var(--copper-dim); }
+  50% { box-shadow: 0 0 12px rgba(184, 132, 90, 0.6); border-color: var(--copper-bright); }
+  100% { box-shadow: 0 0 2px rgba(184, 132, 90, 0.2); border-color: var(--copper-dim); }
+}

@@ -1,0 +1,49 @@
+/* AIF Commons — Design Tokens
+   Palette: basalt (blacks), copper/amber (warm), emerald (bio), violet (resources)
+   Philosophy: high-contrast instrument, not sci-fi mock-up.
+   No glow filters. Sharp 1px borders as active indicators.
+*/
+
+:root {
+  /* Canvas & Structure */
+  --canvas:          #0a0a0f;
+  --panel-bg:        #141419;
+  --inspector-bg:    #1A1D24;
+  --surface:         #282833;
+  --surface-raised:  #31323f;
+  --border:          #1e1e26;
+  --border-raised:   #2e3040;
+
+  /* Concept Category Colors */
+  --cat-fep:         #D97706;
+  --cat-mdp:         #B45309;
+  --cat-dem:         #4B5563;
+  --cat-bio:         #059669;
+  --cat-resource:    #7C3AED;
+
+  /* Interactive */
+  --amber:           #D97706;
+  --amber-bright:    #e8b84a;
+  --copper:          #b8845a;
+  --active-border:   #D97706;
+
+  /* Text Semantic Contrast */
+  --text-formal:     #F3F4F6;
+  --text-secondary:  #9CA3AF;
+  --text-meta:       #6B7280;
+  --text-muted:      #4B5563;
+  --text-accent:     #D97706;
+
+  /* Recall Mode */
+  --recall-revealed: #059669;
+  --recall-bg:       #0f1620;
+
+  /* Typography */
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+
+  /* Spacing */
+  --radius:   4px;
+  --gap:      16px;
+}

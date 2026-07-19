@@ -1,0 +1,98 @@
+# Second Brain v1 — Concept Prototypes
+#
+# Edit this file to define your 8-12 fixed concepts for the 30-day experiment.
+# Each concept needs:
+#   - slug: a URL-safe identifier (kebab-case, unique)
+#   - name: human-readable display name
+#   - prototype_text: a paragraph defining the concept in YOUR words
+#
+# After editing, run: sb concepts-reload
+# Only changed concepts will be re-embedded (hash-based detection).
+#
+# The concept set is FROZEN for the 30 days. Concept evolution is v2.
+
+concepts:
+  - slug: free-energy-principle
+    name: Free Energy Principle
+    prototype_text: |
+      The free energy principle proposes that all adaptive systems minimize
+      variational free energy — a computable upper bound on surprise.
+      Biological organisms achieve this through perception (updating internal
+      models) and action (changing the environment to match predictions).
+      This framework unifies Bayesian inference, control theory, and
+      thermodynamics under a single imperative.
+
+  - slug: predictive-coding
+    name: Predictive Coding
+    prototype_text: |
+      Predictive coding is a theory of neural computation where the brain
+      continuously generates top-down predictions and propagates bottom-up
+      prediction errors. Only the residual errors travel up the hierarchy,
+      making the system efficient. This connects to attention as precision
+      weighting and to learning as synaptic plasticity driven by prediction
+      error minimization.
+
+  - slug: memory-consolidation
+    name: Memory Consolidation
+    prototype_text: |
+      Memory consolidation is the process by which labile short-term memories
+      are transformed into stable long-term representations. Sleep plays a
+      critical role through hippocampal replay and cortical integration.
+      The two-stage model — hippocampal fast learning followed by neocortical
+      slow integration — mirrors active inference's separation of fast
+      perceptual updates and slow model learning.
+
+  - slug: agent-architecture
+    name: Agent Architecture
+    prototype_text: |
+      Designing autonomous agent systems that perceive, plan, and act in
+      complex environments. Includes multi-agent coordination, tool use,
+      memory systems, and the tension between reactive and deliberative
+      architectures. The current wave of LLM-based agents raises questions
+      about grounding, compositionality, and the difference between
+      statistical correlation and genuine understanding.
+
+  - slug: consciousness-hard-problem
+    name: Consciousness and the Hard Problem
+    prototype_text: |
+      The hard problem of consciousness asks why and how physical processes
+      give rise to subjective experience. Integrated Information Theory (IIT),
+      Global Workspace Theory, and the free energy principle each offer
+      partial answers. The explanatory gap between neural correlates and
+      phenomenal experience remains the central unsolved problem in
+      philosophy of mind.
+
+  - slug: gydexp-product
+    name: Gydexp Product Strategy
+    prototype_text: |
+      Building a product at the intersection of AI and personal knowledge
+      management. Strategy decisions around user experience, pricing,
+      technical architecture, go-to-market, and the specific value
+      proposition of an active inference-based system versus conventional
+      RAG or search products.
+
+  - slug: markoni-aif
+    name: Markoni AIF Experiment
+    prototype_text: |
+      The Markoni active inference framework experiment — testing whether
+      a formal active inference architecture can do real work in a personal
+      knowledge system. Includes the 30-day protocol, scoring formula
+      evaluation, shadow mode calibration, and the empirical question of
+      whether cross-concept weighting outperforms flat cosine retrieval.
+
+  - slug: philosophy-of-mind
+    name: Philosophy of Mind Reading
+    prototype_text: |
+      Reading and thinking about philosophy of mind — from Dennett's
+      heterophenomenology to Chalmers' zombies, from embodied cognition
+      to extended mind thesis. How these philosophical frameworks inform
+      or constrain the design of artificial cognitive systems.
+
+  - slug: cognitive-science-career
+    name: Cognitive Science Career Transition
+    prototype_text: |
+      Personal career thinking at the intersection of cognitive science,
+      AI engineering, and entrepreneurship. The strategic question of how
+      to position at the convergence of these fields, what skills to
+      develop, which communities to engage with, and how to build a
+      public intellectual presence around these topics.

@@ -1,7 +1,7 @@
 """Scaffolding tests — prove the schema is real against pgvector.
 
-These tests cover what type-checking alone cannot: that HALFVEC(3072) actually
-accepts and returns 3072-dim vectors, that the HNSW index exists with the
+These tests cover what type-checking alone cannot: that HALFVEC(768) actually
+accepts and returns 768-dim vectors, that the HNSW index exists with the
 correct operator class, and that the pgvector version gate returns a sane
 version against a real container.
 
@@ -39,8 +39,8 @@ def test_pgvector_version_gate_passes(engine: Engine) -> None:
     )
 
 
-def test_halfvec_3072_roundtrip(db_session: Session) -> None:
-    """A 3072-dim HALFVEC column must accept and return an ndarray intact.
+def test_halfvec_768_roundtrip(db_session: Session) -> None:
+    """A 768-dim HALFVEC column must accept and return an ndarray intact.
 
     This is the test that would have caught Shiva's Vector(3072) bug at
     runtime. If the column type is wrong, insert fails. If dimensions mismatch,
@@ -48,7 +48,7 @@ def test_halfvec_3072_roundtrip(db_session: Session) -> None:
     at the end catches it.
     """
     rng = np.random.default_rng(seed=42)
-    emb = rng.standard_normal(3072, dtype=np.float32)
+    emb = rng.standard_normal(768, dtype=np.float32)
 
     concept = Concept(
         id=uuid4(),
@@ -63,7 +63,7 @@ def test_halfvec_3072_roundtrip(db_session: Session) -> None:
 
     loaded = db_session.get(Concept, concept.id)
     assert loaded is not None
-    assert len(loaded.prototype_embedding) == 3072
+    assert len(loaded.prototype_embedding) == 768
 
     # halfvec is half-precision (~3 decimal digits). We check that values
     # round-trip within half-float tolerance, not that they are bit-identical.

@@ -1,0 +1,60 @@
+{
+  "name": "The Free Energy Principle",
+  "children": [
+    {
+      "name": "Foundations",
+      "children": [
+        { "name": "Information Theory (Shannon)" },
+        { "name": "Statistical Thermodynamics" },
+        { "name": "Bayesian Probability" }
+      ]
+    },
+    {
+      "name": "Core Principles",
+      "children": [
+        { "name": "Markov Blankets" },
+        { "name": "Variational Free Energy (Perception)" },
+        { "name": "Expected Free Energy (Action)" }
+      ]
+    },
+    {
+      "name": "Active Inference",
+      "children": [
+        {
+          "name": "Discrete State Space (POMDPs)",
+          "children": [
+            { "name": "State Transitions (B matrix)" },
+            { "name": "Likelihood Mapping (A matrix)" },
+            { "name": "Prior Preferences (C matrix)" },
+            { "name": "pymdp (Python)" }
+          ]
+        },
+        {
+          "name": "Continuous State Space",
+          "children": [
+            { "name": "Langevin Dynamics" },
+            { "name": "Generalized Coordinates" },
+            { "name": "RxInfer.jl (Julia)" }
+          ]
+        },
+        {
+          "name": "Deep Active Inference",
+          "children": [
+            { "name": "Amortized Inference" },
+            { "name": "Monte-Carlo Tree Search" },
+            { "name": "Variational Autoencoders" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "children": [
+        { "name": "Cognitive Science (Psychiatry)" },
+        { "name": "Robotics & Control" },
+        { "name": "Multi-Agent Systems" },
+        { "name": "Origin of Life (Abiogenesis)" }
+      ]
+    }
+  ]
+}

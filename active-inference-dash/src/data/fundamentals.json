@@ -1,0 +1,11 @@
+{
+  "overallProgress": 35,
+  "streak": 12,
+  "nextRecommended": "Factor Graphs & Message Passing",
+  "paths": [
+    { "name": "Mathematical Foundations", "progress": 50 },
+    { "name": "Theoretical Fundamentals", "progress": 80 },
+    { "name": "Computational Implementation", "progress": 10 },
+    { "name": "Domain Applications", "progress": 0 }
+  ]
+}

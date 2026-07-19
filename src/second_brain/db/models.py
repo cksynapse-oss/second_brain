@@ -5,10 +5,10 @@ the daily digest, the day-30 review, and every scientific claim we make about wh
 the system surfaced, all read from these tables.
 
 Constraints worth knowing:
-- Embeddings use halfvec(3072) not vector(3072). pgvector's HNSW index has a
+- Embeddings use halfvec(768) not vector(768). pgvector's HNSW index has a
   2000-dim hard limit on plain vector; halfvec lifts that limit by storing in
   half-precision floats (2 bytes per component instead of 4). We accept minor
-  precision loss in exchange for a working index on 3072-dim embeddings.
+  precision loss in exchange for a working index on 768-dim embeddings.
 - The HNSW index on items.embedding uses halfvec_cosine_ops. Using the wrong
   op-class (e.g. vector_cosine_ops) will either fail to create the index or
   create an unusable one.
@@ -67,7 +67,7 @@ class Concept(Base):
     # Hash of prototype_text — cheap change detection for re-embedding on reload.
     prototype_text_hash: Mapped[str] = mapped_column(Text, nullable=False)
     prototype_embedding: Mapped[list[float]] = mapped_column(
-        HALFVEC(3072), nullable=False
+        HALFVEC(768), nullable=False
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
@@ -113,7 +113,7 @@ class Item(Base):
     media_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     raw_transcript: Mapped[str] = mapped_column(Text, nullable=False)
     cleaned_text: Mapped[str] = mapped_column(Text, nullable=False)
-    embedding: Mapped[list[float]] = mapped_column(HALFVEC(3072), nullable=False)
+    embedding: Mapped[list[float]] = mapped_column(HALFVEC(768), nullable=False)
     # concept_dist: {concept_slug: probability, ...} — softmax over prototype sims.
     concept_dist: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     concept_top: Mapped[UUID] = mapped_column(

@@ -1,0 +1,23 @@
+{
+  "paths": [
+    {
+      "id": "A",
+      "name": "Mathematical Foundations",
+      "items": [
+        { "title": "Probability & Bayesian Statistics", "status": "mastered" },
+        { "title": "Information Theory", "status": "mastered" },
+        { "title": "Variational Inference & ELBO", "status": "in_progress" },
+        { "title": "Factor Graphs & Message Passing", "status": "not_started" }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Computational Implementation",
+      "items": [
+        { "title": "pymdp — Discrete Active Inference", "status": "not_started" },
+        { "title": "RxInfer.jl — Production Bayesian inference", "status": "not_started" },
+        { "title": "Deep Active Inference", "status": "not_started" }
+      ]
+    }
+  ]
+}

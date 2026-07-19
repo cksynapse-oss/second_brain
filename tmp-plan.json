@@ -1,0 +1,28 @@
+{
+  "intent": "concept",
+  "freshness_mode": "evergreen_ok",
+  "cluster_mode": "story",
+  "subqueries": [
+    {
+      "label": "primary",
+      "search_query": "Active Inference Karl Friston VERSES AI",
+      "ranking_query": "What are people saying about Karl Friston, Active Inference, and VERSES AI's approach to AGI?",
+      "sources": ["reddit", "x", "hackernews", "youtube", "tiktok", "instagram", "polymarket"],
+      "weight": 1.0
+    },
+    {
+      "label": "fep",
+      "search_query": "Free Energy Principle FEP Friston AGI",
+      "ranking_query": "How is the Free Energy Principle applied to building AGI?",
+      "sources": ["reddit", "youtube", "hackernews", "x"],
+      "weight": 0.8
+    },
+    {
+      "label": "verses_agi",
+      "search_query": "VERSES AI Genius AGI focus",
+      "ranking_query": "What is the industry focus and reaction to VERSES AI's Genius platform and AGI race?",
+      "sources": ["reddit", "x", "youtube"],
+      "weight": 0.6
+    }
+  ]
+}

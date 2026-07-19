@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    { "id": "prob_bayes", "label": "Probability & Bayes", "group": "math", "status": "mastered", "weight": 5, "description": "Fundamentals of Bayesian probability and updating." },
+    { "id": "info_theory", "label": "Information Theory", "group": "math", "status": "mastered", "weight": 4, "description": "Shannon entropy, surprise, and KL divergence." },
+    { "id": "var_inf", "label": "Variational Inference", "group": "math", "status": "in-progress", "weight": 5, "description": "Approximating complex posterior distributions using the Evidence Lower Bound (ELBO)." },
+    { "id": "markov_blankets", "label": "Markov Blankets", "group": "math", "status": "in-progress", "weight": 4, "description": "Statistical boundaries distinguishing internal states from external states via sensory and active states." },
+    { "id": "pred_code", "label": "Predictive Coding", "group": "theory", "status": "unexplored", "weight": 4, "description": "Rao & Ballard (1999) - Hierarchical predictive coding in the visual cortex." },
+    { "id": "fep_concept", "label": "Free Energy Principle", "group": "theory", "status": "unexplored", "weight": 5, "description": "Friston (2010) - The free-energy principle: a unified brain theory? The imperative to minimize surprise." },
+    { "id": "active_inf", "label": "Active Inference", "group": "theory", "status": "unexplored", "weight": 5, "description": "Friston et al. (2017) - Process theories, expected free energy, and epistemic vs. instrumental value." },
+    { "id": "bayesian_mechanics", "label": "Bayesian Mechanics", "group": "theory", "status": "unexplored", "weight": 5, "description": "Ramstead et al. (2022) - A physics of belief updating." },
+    { "id": "pymdp", "label": "pymdp (Python)", "group": "compute", "status": "unexplored", "weight": 3, "description": "Python package for building active inference agents in discrete state spaces." },
+    { "id": "rxinfer", "label": "RxInfer.jl", "group": "compute", "status": "unexplored", "weight": 4, "description": "Julia package for reactive message passing and Bayesian inference on factor graphs." }
+  ],
+  "links": [
+    { "source": "prob_bayes", "target": "info_theory", "type": "prerequisite" },
+    { "source": "info_theory", "target": "var_inf", "type": "prerequisite" },
+    { "source": "var_inf", "target": "fep_concept", "type": "prerequisite" },
+    { "source": "markov_blankets", "target": "fep_concept", "type": "prerequisite" },
+    { "source": "pred_code", "target": "fep_concept", "type": "prerequisite" },
+    { "source": "fep_concept", "target": "active_inf", "type": "prerequisite" },
+    { "source": "active_inf", "target": "bayesian_mechanics", "type": "expansion" },
+    { "source": "active_inf", "target": "pymdp", "type": "implementation" },
+    { "source": "active_inf", "target": "rxinfer", "type": "implementation" },
+    { "source": "var_inf", "target": "rxinfer", "type": "prerequisite" }
+  ]
+}

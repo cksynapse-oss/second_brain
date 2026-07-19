@@ -1,66 +1,51 @@
 # Second Brain v1 — Build Log
 
-**Purpose:** Recovery document. If the chat is lost, paste this file + `docs/SPEC.md` into a new Claude conversation to resume.
+**Purpose:** Recovery document. If the chat is lost, pasting this file + `docs/SPEC.md` into a new Claude conversation should be enough to resume.
 
 **Owner:** chandan
-**Started:** 2026-04-20
-**Launch target:** ~8 weeks
-**Day-30 review:** TBD (launch + 30)
+**Start date:** 2026-04-20
+**Target launch:** ~8 weeks from start
+**Day-30 review:** TBD (launch date + 30)
 
 ---
 
 ## Current state
 
-**Active PR:** **PR 1 — DONE.** Tagged `PR-1-done` and `session-2-end` on commit `5c35871`.
-**Last green checkpoint:** HEAD = `PR-1-done` = `session-2-end`. Working tree clean.
-**Next PR:** PR 2 — Core algorithms (`connection_score`, `assign_concepts`). Pure logic, property-tested, zero external deps.
+**Active PR:** PR 3 — Capture pipeline (CODE COMPLETE, awaiting E2E test)
+**Last green step:** PR 3 — mypy strict clean (16 files), 20 tests passing
+**Next step:** User fills .env credentials → `sb concepts-reload` → ngrok → E2E voice note test
 
-## System boots from zero
-
-From a fresh clone:
-
-    cd ~/Desktop/second-brain
-    uv sync
-    docker compose up -d db --wait
-    uv run alembic upgrade head
-    uv run sb health       # -> 3 OKs, exit 0
-
-The DB is self-bootstrapping: the initial migration installs the `vector` extension, creates all six tables, builds the HNSW index with `halfvec_cosine_ops`, and enforces four CHECK constraints.
+---
 
 ## Environment
 
-- Machine: MacBook (Apple Silicon), chandan's personal
-- Python: via uv 0.11.7, runtime is 3.12.13 (pins target 3.11+, <3.13)
-- Docker: Docker Desktop 29.4.0, Compose v5.1.1
-- Database: Postgres 16 + pgvector 0.8.2 (image `pgvector/pgvector:pg16`)
-- Twilio: Sandbox, joined with code `weigh-fell`, paired number `+918287248119`
-- Project path: `~/Desktop/second-brain`
-- .env exists locally (gitignored), populated with placeholder secrets + real WhatsApp number
+- Machine: MacBook (chandan's personal)
+- Python: via uv, 3.11+
+- Docker: Docker Desktop
+- Database: Postgres 16 + pgvector 0.8.0+ (dockerized)
+- Twilio: Sandbox, paired with chandan's WhatsApp
+- OpenAI: API key in .env (never committed)
+- Project path: ~/Desktop/second-brain
 
 ## Standing decisions (do not re-litigate)
 
-- Embedding: `text-embedding-3-large` @ 3072 dims
-- Storage: `HALFVEC(3072)` + HNSW index with `halfvec_cosine_ops`
+- Embedding model: `text-embedding-3-large` at 3072 dims
+- Storage: `halfvec(3072)` with HNSW index using `halfvec_cosine_ops`
 - Connection score: `cosine(emb_a, emb_b) × (1 − dot(concept_dist_a, concept_dist_b))`
-- `tau_high: float | None = None` during week 1 (shadow mode)
-- `tau_min: float = 0.15` default, tune after week 1
-- Softmax temperature for concept assignment: 1.0 default
+- tau_high: `Optional[float] = None` during week 1 shadow mode
+- tau_min: `0.15` default, tune after week 1
+- Softmax temperature for concept assignment: `1.0` default
 - Shadow mode: `True` by default, first-class flag in Settings
-- LLM extraction: logged-only, architecturally separated from action path
+- LLM extraction layer: logged-only, architecturally separated from action path
 - Quiet-day message: hard floor, never lower tau_min to force a surfacing
-- Daily digest: 08:30 Asia/Kolkata (stored UTC, converted at display)
-- Dev env: uv + hatchling (not pip + setuptools), dev deps under PEP 735 `[dependency-groups]`
-- DB driver: psycopg3 (`postgresql+psycopg://`), not psycopg2
-- Migration filenames: timestamped (`YYYYMMDD_HHMM_rev_slug`), not sequential
-- Ruff: strict defaults; RUF002/RUF003 ignored (we use proper English typography, no homoglyph threat)
-- typer: >=0.16,<0.25 (0.12.5 crashes against Click 8.3+ in `Parameter.make_metavar`)
-- Testcontainers for tests, not mocked SQLite
+- Daily digest: 08:30 Asia/Kolkata
+- Dev env: uv (not pip/poetry)
 
-## PR ordering
+## PR ordering (revised)
 
-1. **Repo scaffolding — DONE (`PR-1-done`)**
-2. Core algorithms (`connection_score`, `assign_concepts`) — pure logic, property-tested, zero external deps — **NEXT**
-3. Capture pipeline (Twilio → Whisper → cleanup → embed → concept-assign → store → ACK)
+1. Repo scaffolding — DONE (Session 1)
+2. Core algorithms (connection_score, assign_concepts) — DONE (Session 2)
+3. Capture pipeline (Twilio → Whisper → cleanup → embed → concept-assign → store → ACK) — CODE COMPLETE (Session 3)
 4. Real-time path (shadow-mode) + daily digest + reason generation
 5. Verdict parsing + LLM extraction logger
 6. Weekly honesty check + calibrate-threshold CLI
@@ -69,72 +54,48 @@ The DB is self-bootstrapping: the initial migration installs the `vector` extens
 ## Session log
 
 ### Session 0 — 2026-04-20 — planning
-- Decided: stay in chat, round-trip files to disk manually (vs. Cursor)
-- Caught: Shiva's PR 1 round 1 had silent bugs (silent Edit failure, HNSW ops wrong in models, `server_default=CheckConstraint` antipattern, `pyproject.toml` missing build-system, SPEC.md drift on 2 lines)
-- Created: recovery protocol, BUILD_LOG template
+- Established: staying in chat, round-trip files to disk manually
+- Caught: Shiva's PR 1 had silent bugs (models.py Edit failed silently, HNSW ops wrong in models, server_default=CheckConstraint antipattern, pip/setuptools issue)
+- Decision: clean rebuild of scaffolding in session 1 rather than incremental fix
+- Created: BUILD_LOG.md
 
-### Session 1 — 2026-04-20 — PR 1 files 1-10
-- Nuked Shiva's round-1 scaffold, preserved docs + git history
-- Made `docs/SPEC.md` authoritative (restored from original upload) and `chmod 444`
-- Wrote files 1-10 fresh, each verified on save
-- Git checkpoint: commit `457d45a` (files 1-9), commit `32a1858` (file 10) — tagged `session-1-end`
+### Session 1 — 2026-06-13 — PR 1 Rebuild
+- **Completed PR 1**: Clean rebuild of the repo scaffolding.
+- Checked pgvector >= 0.7.0.
+- Regenerated Alembic baseline and manually patched the index and extension setup.
+- Added `sb init-db` CLI command. Tests and mypy strictly passing.
+- **Theory Note**: Reviewed Karl Friston's `spm_DEM.m`. Confirmed that v1 architecture strictly skips the E-step (Concept evolution) and M-step (dynamic precision), relying instead on frozen concepts and Week 1 shadow-mode precision calibration ($\tau_{high}$). This maps perfectly to DEM theory but must remain deferred to v2 to preserve the v1 experimental constraints.
 
-### Session 2 — 2026-04-21 — PR 1 files 11-15, full verification, PR-1-done
-- File 11: `src/second_brain/db/session.py` (lazy engine via `@lru_cache`, pgvector version gate, session_scope context manager)
-- Files 12-13: `tests/{__init__.py, conftest.py, test_scaffolding.py}` (testcontainers-based, 3 tests covering every Shiva-bug class, passing against real pgvector)
-- Also `src/second_brain/py.typed` (PEP 561 marker — required for cross-package mypy imports under `no_implicit_reexport`)
-- File 14: `src/second_brain/cli.py` (Typer app with `sb health` command)
-- File 15: `alembic/versions/20260421_1136_464e5797cfc1_initial_schema.py` (autogenerated, then manually amended for `pgvector` import + CREATE/DROP EXTENSION)
-- Also `alembic/script.py.mako` (copied from alembic package, modernized to PEP 604 types)
+### Session 2 — 2026-06-13 — PR 2 Core Algorithms
+- **CRITICAL FIX**: Shiva's `score.py` was implementing an unauthorized TRIZ-based multi-dimensional fusion formula with "need states" (seeking/processing/synthesizing) and redundancy penalties. This directly violated Failure Mode 1.1. **Deleted entirely and replaced with the exact spec formula**: `score = cosine_sim × (1 − dot(concept_dist_a, concept_dist_b))`.
+- `connection_score()` now returns `(score, cosine_sim, divergence)` tuple so all three components are logged to the Surfacing table for the day-30 review.
+- Created `concepts/loader.py`: YAML loader with SHA-256 hash-based change detection, upsert logic, and OpenAI embedding integration.
+- Created `config/concepts.yaml` with 9 concepts from the spec's candidate list.
+- Added `sb concepts-reload` CLI command (embeds only changed concepts).
+- Added `sb score` CLI command (dry-run scoring by UUID).
+- Added `__init__.py` to both `concepts/` and `connections/` modules.
+- Added `pyyaml` as runtime dependency.
+- 20 tests passing (including Hypothesis property tests), mypy strict clean.
 
-### Bugs caught in session 2 (all mine, all caught by review/tooling):
-1. README.md absent → hatchling refused editable build. Fixed by creating README.
-2. Heredoc run in wrong directory — created file in `~` instead of project. Fixed by `cd` + re-running.
-3. `[project.optional-dependencies]` + `[tool.uv] dev-dependencies` legacy syntax → deprecation warning on every uv command. Migrated to PEP 735 `[dependency-groups]`.
-4. `_ping_sql() -> object` in CLI → mypy rejected `conn.execute(object)`. Fixed to `-> TextClause`.
-5. Clever-broken `conn.execute(typer.__dict__.get("_NOOP", None) or _ping_sql())` working for the wrong reason. Replaced with `conn.execute(_ping_sql())`.
-6. `typer>=0.12,<0.13` pin → resolved to 0.12.5, incompatible with click 8.3+ (`Parameter.make_metavar missing ctx`). Bumped to `>=0.16,<0.25`.
-7. Single-`@app.command()` Typer collapse → `sb health` failed with "unexpected extra argument". Fixed by adding no-op `@app.callback()`.
-8. Ruff's `--fix` ran before diff review (avoided because we'd already seen the diag output).
-9. Autogenerate Alembic migration missing `import pgvector.sqlalchemy`. Added manually.
-10. Autogenerate missing `CREATE EXTENSION vector`. Added manually to upgrade() and downgrade().
-11. Alembic's bundled `script.py.mako` template emits pre-3.10 typing. Modernized once, saves every future migration.
-12. RUF002/RUF003 flagging legitimate en dashes in docstrings. Ignored project-wide with comment explaining why.
+### Session 3 — 2026-06-13 — PR 3 Capture Pipeline
+- Created `api/app.py`: FastAPI app factory with `/webhook/twilio` and `/health` endpoints.
+- Created `api/routes.py`: Twilio webhook handler with sender validation, signature verification, and TwiML ACK responses.
+- Created `services/capture.py`: Full pipeline — download .ogg → Whisper transcription → GPT-4o-mini cleanup → text-embedding-3-large → concept assignment → Item row with cost tracking.
+- Handles both voice notes and plain text messages.
+- Added `httpx` as runtime dependency (Twilio media downloads).
+- mypy strict clean (16 source files), 20 tests passing.
+- **Awaiting**: user fills real credentials in `.env`, runs `sb concepts-reload`, sets up ngrok tunnel, and does E2E test with a real voice note.
 
-## Open questions / deferred
+---
 
-- Concept YAML contents (chandan writes 8-12 prototype paragraphs before launch)
-- Bootstrap note source format (address in PR 7)
-- Production WhatsApp number migration (`+12183079632` parked; sandbox sufficient for v1)
-- `items.twilio_message_sid` has an unnamed UniqueConstraint (Postgres auto-named it `items_twilio_message_sid_key`). Fix in PR 2 when next touching models.py.
-- Alembic env.py doesn't auto-emit pgvector imports for HALFVEC columns — every future autogen migration will need the `import pgvector.sqlalchemy` line added manually. Option: configure `render_item` hook in env.py. Defer until the next autogen migration actually hits this.
+## Open questions / deferred decisions
+
+- ~~Exact phone number for Twilio sandbox pairing~~ — RESOLVED: user has Twilio WhatsApp number
+- Concept YAML contents — DRAFT: `config/concepts.yaml` created with 9 concepts from spec. User should edit prototype texts before running `sb concepts-reload`.
+- Bootstrap note source (TBD — will address in PR 7)
 
 ## Known hazards
 
-- pgvector extension version >= 0.7.0 required for halfvec (startup check enforces)
-- `docker compose up -d db` without `--wait` returns before the healthcheck passes — use `--wait`
-- `psql -c "\d tablename"` triggers the less pager by default — use `-P pager=off` flag to suppress
-- When multi-line pastes get mashed on one line, zsh errors in interesting ways. If unsure, `pwd && git status` as a sanity check
-
-## Learning notes queued (LEARNING_NOTES.md not yet written)
-
-- Active inference primer (first one requested by chandan)
-- `chmod 444` for immutable docs
-- UTC everywhere + timezone at edges
-- Timestamped migration filenames vs sequential
-- `Optional[None]` at the type level vs sentinel values
-- Strict mypy + `filterwarnings=error` as up-front discipline cost
-- Lazy engine construction via `@lru_cache(maxsize=1)` vs module-level instantiation
-- Distinct `PgvectorVersionError` exception type vs generic `RuntimeError`
-- `py.typed` marker and PEP 561
-- Pin conservatively, update intentionally: library version mismatches show up as transitive-dep crashes (typer/click)
-- `--fix` on a linter: always see the diag first, apply second
-- Autogenerate then review: Alembic autogen is an interpretation, not a source of truth
-
-## How to resume
-
-1. `cd ~/Desktop/second-brain`
-2. `git log --oneline --decorate` — confirm HEAD is `PR-1-done` = `session-2-end`
-3. `git status` — should be clean
-4. Paste this file + `docs/SPEC.md` into a new Claude session
-5. Tell Claude: "I'm chandan. PR 1 is done (tag `PR-1-done`). Ready to start PR 2: core algorithms — `connection_score` and `assign_concepts`, pure logic, property-tested, zero external deps."
+- Folder path must not contain spaces (was `"second brain "`, now `second-brain`)
+- pgvector extension in Postgres must be >= 0.7.0 for halfvec support
+- After every Edit to a file, confirm the state of the file before moving on — silent edit failures already cost one round

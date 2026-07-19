@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Helvetica, Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+h1, h2, h3 { color: #333; }
+h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
+h2 { border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 30px; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background-color: #f2f2f2; }
+blockquote { border-left: 4px solid #ddd; padding-left: 15px; color: #666; margin: 20px 0; }
+code { background-color: #f5f5f5; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+pre { background-color: #f5f5f5; padding: 15px; border-radius: 5px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>1. System Overview</h1>
+<h2>What is HOCC?</h2>
+<p>HOCC (Hospitality Operations Command Center) is a comprehensive Property Management System (PMS) designed to streamline all aspects of hotel operations. As a front desk employee, you will use HOCC to manage:</p>
+<ul><li>Guest arrivals and departures</li></ul>
+<ul><li>Room inventory and availability</li></ul>
+<ul><li>Reservations and booking modifications</li></ul>
+<ul><li>Guest payments and billing</li></ul>
+<ul><li>Service requests and guest communication</li></ul>
+<ul><li>Daily operational tasks</li></ul>
+<h2>Key Features for Front Desk Staff</h2>
+<table>
+<tr><th>Feature</th><th>Purpose</th></tr>
+<tr><td>**Dashboard**</td><td>Real-time overview of hotel status, occupancy, arrivals, departures</td></tr>
+<tr><td>**Room View**</td><td>Visual representation of all rooms and their status</td></tr>
+<tr><td>**Bookings**</td><td>Create, modify, and manage guest reservations</td></tr>
+<tr><td>**Check-In/Check-Out**</td><td>Quick guest arrival and departure workflows</td></tr>
+<tr><td>**Stay Management**</td><td>Manage guest requests and in-house services</td></tr>
+<tr><td>**Payments**</td><td>Process payments, manage bills, handle refunds</td></tr>
+<tr><td>**Guest Communication**</td><td>WhatsApp, voice calls, and web chat integration</td></tr>
+<tr><td>**Task Tracking**</td><td>Assign and monitor housekeeping and maintenance tasks</td></tr>
+<tr><td>**Ledger & Folio**</td><td>View complete guest billing and payment history</td></tr>
+</table>
+<h2>System Accessibility</h2>
+<ul><li>**Platform**: Web-based (accessible from any device with internet)</li></ul>
+<ul><li>**Browser**: Chrome, Firefox, Safari, or Edge</li></ul>
+<ul><li>**Login**: Credentials provided by your manager</li></ul>
+<ul><li>**Mobile Support**: Available on smartphones and tablets for quick access</li></ul>
+<h1>2. Logging In and Navigation</h1>
+<h2>First-Time Login</h2>
+<p>1. Open your browser and go to the HOCC login page (provided by your hotel).</p>
+<p>2. Enter your Email/Username and Password.</p>
+<p>3. Click "Sign In".</p>
+<p>4. You will be directed to the Dashboard.</p>
+<h2>Changing Your Password</h2>
+<p>1. Click on your profile icon (top-right corner).</p>
+<p>2. Select "Settings".</p>
+<p>3. Choose "Change Password".</p>
+<p>4. Enter your current password and new password.</p>
+<p>5. Click "Update".</p>
+<h2>Main Navigation Menu</h2>
+<p>The left sidebar contains all main modules:</p>
+<h3>Core Modules</h3>
+<ul><li>**Dashboard**: Overview of daily operations</li></ul>
+<ul><li>**Room View**: Visual room status and occupancy</li></ul>
+<ul><li>**Bookings**: Reservation management</li></ul>
+<ul><li>**Stay Management**: Guest services and requests</li></ul>
+<ul><li>**Inventory**: Stock and supplies tracking</li></ul>
+<h3>Financial</h3>
+<ul><li>**Ledger & Folio**: Guest billing and payment history</li></ul>
+<ul><li>**Payments**: Payment processing</li></ul>
+<ul><li>**Reports**: Revenue and operational reports</li></ul>
+<h3>Operations</h3>
+<ul><li>**Task Tracking**: Housekeeping and maintenance tasks</li></ul>
+<ul><li>**Staff Management**: Team scheduling and performance</li></ul>
+<ul><li>**Travel Desk**: Corporate bookings and travel management</li></ul>
+<h3>Communication</h3>
+<ul><li>**AI Conversations**: WhatsApp and voice call management</li></ul>
+<ul><li>**Knowledge Base**: Self-help resources</li></ul>
+<h2>Sidebar Navigation Tips</h2>
+<p>> [!TIP]</p>
+<p>> - Click "Toggle Sidebar" to collapse/expand the menu for more screen space.</p>
+<p>> - Hover over module names to see sub-categories.</p>
+<p>> - Use the search function to quickly find bookings or guest information.</p>
+<h1>3. Dashboard and Daily Operations</h1>
+<h2>Dashboard Overview</h2>
+<p>The Dashboard is your command center for daily hotel operations. You should check it at the start of your shift to understand the current hotel status.</p>
+<h2>Key Dashboard Metrics</h2>
+<h3>Occupancy</h3>
+<ul><li>Shows current percentage of occupied rooms</li></ul>
+<ul><li>Displays: Occupied rooms, Blocked rooms, Available rooms, Total rooms</li></ul>
+<ul><li>**Action**: Click "View Room Status" to see details</li></ul>
+<h3>Today's Arrivals</h3>
+<ul><li>Lists guests expected to check in today</li></ul>
+<ul><li>Status breakdown: Pre-checked in, Pending check-in, Tentative</li></ul>
+<ul><li>**Action**: Click "View All Arrivals" for complete list with contact details</li></ul>
+<h3>Today's Departures</h3>
+<ul><li>Shows guests checking out today</li></ul>
+<ul><li>Status: Checked out, Pending checkout, Overdue</li></ul>
+<ul><li>**Action**: Click "View All Departures" to manage checkout process</li></ul>
+<h3>In-House Guests</h3>
+<ul><li>Current number of guests in the hotel</li></ul>
+<ul><li>Breakdown by family groups and individuals</li></ul>
+<ul><li>**Action**: Click "View Guest List" to see guest names and room numbers</li></ul>
+<h3>AI Conversations</h3>
+<ul><li>Tracks incoming guest messages via WhatsApp, voice, and web chat</li></ul>
+<ul><li>Shows handled vs. escalated conversations</li></ul>
+<ul><li>Helps identify guest issues that need attention</li></ul>
+<h3>Tasks</h3>
+<ul><li>Displays pending housekeeping and maintenance tasks</li></ul>
+<ul><li>Shows overdue, due today, and upcoming tasks</li></ul>
+<ul><li>**Action**: Click "View All Tasks" to assign or update</li></ul>
+<h3>Revenue & Financial</h3>
+<ul><li>**MTD (Month-to-Date) Revenue**: Total revenue accumulated</li></ul>
+<ul><li>Breakdown by category: Room, F&B (Food & Beverage), Services</li></ul>
+<ul><li>Target progress indicator</li></ul>
+<ul><li>Outstanding payments and receivables</li></ul>
+<h2>Daily Check-In Routine</h2>
+<p>1. Log in to HOCC at the start of your shift.</p>
+<p>2. Check Dashboard for arrivals, departures, and pending tasks.</p>
+<p>3. Review Today's Arrivals to prepare welcome process.</p>
+<p>4. Note pending issues from AI Conversations.</p>
+<p>5. Verify room status in Room View.</p>
+<p>6. Coordinate with housekeeping on room readiness.</p>
+<h1>4. Booking Management</h1>
+<h2>Understanding Booking Status</h2>
+<table>
+<tr><th>Status</th><th>Meaning</th><th>Action Required</th></tr>
+<tr><td>**Tentative**</td><td>Reservation pending confirmation</td><td>Follow up with guest</td></tr>
+<tr><td>**Confirmed**</td><td>Booking is secured</td><td>Prepare for arrival</td></tr>
+<tr><td>**Pre-checked in**</td><td>Guest completed online check-in</td><td>Welcome at desk</td></tr>
+<tr><td>**Checked In**</td><td>Guest occupying room</td><td>Active stay</td></tr>
+<tr><td>**Pending Checkout**</td><td>Guest due to depart today</td><td>Manage departure process</td></tr>
+<tr><td>**Checked Out**</td><td>Guest has departed and bill settled</td><td>Prepare room for cleaning</td></tr>
+<tr><td>**Cancelled**</td><td>Reservation terminated</td><td>Follow cancellation policy</td></tr>
+</table>
+<h2>Creating a New Booking</h2>
+<p>1. Go to <strong>Bookings</strong> module from the sidebar.</p>
+<p>2. Click "<strong>New Booking</strong>" button.</p>
+<p>3. Fill in required information:</p>
+<ul><li>Guest Name (First and Last name)</li></ul>
+<ul><li>Email and Phone Number</li></ul>
+<ul><li>Check-in Date and Check-out Date</li></ul>
+<ul><li>Room Type (Single, Double, Suite, etc.)</li></ul>
+<ul><li>Number of Guests (Adults and Children)</li></ul>
+<ul><li>Special Requests (non-smoking, high floor, late arrival, etc.)</li></ul>
+<p>4. Select Room (if available) or leave for auto-assignment.</p>
+<p>5. Choose Rate Plan (if applicable).</p>
+<p>6. Add any Packages or Add-ons (airport transfer, spa, dining credits).</p>
+<p>7. Review Booking Summary.</p>
+<p>8. Click "<strong>Confirm Booking</strong>".</p>
+<p>9. Send confirmation email to guest (system does this automatically).</p>
+<h2>Modifying an Existing Booking</h2>
+<p>1. Go to <strong>Bookings</strong> and search for guest by name or booking ID.</p>
+<p>2. Click on the booking to open details.</p>
+<p>3. Click "<strong>Edit Booking</strong>".</p>
+<p>4. Modify required fields:</p>
+<ul><li>Dates (check-in/check-out)</li></ul>
+<ul><li>Room Type or Room</li></ul>
+<ul><li>Guest Count</li></ul>
+<ul><li>Special Requests</li></ul>
+<ul><li>Rate or Charges</li></ul>
+<p>5. Click "<strong>Update Booking</strong>".</p>
+<p>> [!NOTE]</p>
+<p>> System will recalculate charges if dates changed.</p>
+<h2>Handling Booking Changes</h2>
+<h3>Guest Wants to Extend Stay</h3>
+<ul><li>Open the booking.</li></ul>
+<ul><li>Change checkout date to new date.</li></ul>
+<ul><li>System recalculates charges.</li></ul>
+<ul><li>Confirm with guest and get approval for additional cost.</li></ul>
+<ul><li>Update payment method if needed.</li></ul>
+<h3>Guest Wants to Change Room</h3>
+<ul><li>Open the booking.</li></ul>
+<ul><li>Click "**Change Room**".</li></ul>
+<ul><li>Select new room from available options.</li></ul>
+<ul><li>Confirm if rate changes apply.</li></ul>
+<ul><li>Notify housekeeping of the room change.</li></ul>
+<h3>Guest Wants to Cancel Booking</h3>
+<ul><li>Open the booking.</li></ul>
+<ul><li>Click "**Cancel Booking**".</li></ul>
+<ul><li>Select cancellation reason (required).</li></ul>
+<ul><li>Note cancellation policy:</li></ul>
+<ul><li>**Non-refundable**: No refund issued.</li></ul>
+<ul><li>**Free cancellation until [date]**: Guest can cancel free before this date.</li></ul>
+<ul><li>**Partial refund**: Based on policy terms.</li></ul>
+<ul><li>Process refund if applicable (see Payment section).</li></ul>
+<ul><li>Confirm cancellation with guest via email.</li></ul>
+<h2>Booking Search Tips</h2>
+<p>> [!TIP]</p>
+<p>> - <strong>Search by Guest Name</strong>: Type first or last name.</p>
+<p>> - <strong>Search by Booking ID</strong>: Use confirmation number.</p>
+<p>> - <strong>Filter by Status</strong>: View only confirmed, pending, or checked-in bookings.</p>
+<p>> - <strong>Filter by Date Range</strong>: Find bookings for specific dates.</p>
+<h1>5. Guest Check-In Process</h1>
+<h2>Pre-Check-In Preparation</h2>
+<p>When you see a guest arriving:</p>
+<ul><li>Verify their name in the **Today's Arrivals** list.</li></ul>
+<ul><li>Check their booking details.</li></ul>
+<ul><li>Confirm room is ready in **Room View** (status should be "Clean" or "Ready").</li></ul>
+<ul><li>Prepare welcome package if hotel protocol requires.</li></ul>
+<ul><li>Have relevant forms ready for signature.</li></ul>
+<h2>Step-by-Step Check-In</h2>
+<h3>Step 1: Welcome the Guest</h3>
+<ul><li>Greet warmly: *"Welcome to [Hotel Name]! How can I help you today?"*</li></ul>
+<ul><li>Use their name from the booking.</li></ul>
+<h3>Step 2: Verify Booking</h3>
+<ul><li>Ask for their name or booking confirmation number.</li></ul>
+<ul><li>Open their booking in HOCC.</li></ul>
+<ul><li>Verify check-in and check-out dates with guest.</li></ul>
+<ul><li>Confirm number of guests.</li></ul>
+<h3>Step 3: Room Assignment</h3>
+<ul><li>If room not pre-assigned, assign an available room matching their room type.</li></ul>
+<ul><li>Consider guest preferences (floor, view, location).</li></ul>
+<ul><li>Verify room is clean and ready.</li></ul>
+<h3>Step 4: Registration</h3>
+<ul><li>Provide registration form (or digital if available).</li></ul>
+<ul><li>Collect:</li></ul>
+<ul><li>ID/Passport (take copy if hotel policy requires)</li></ul>
+<ul><li>Address</li></ul>
+<ul><li>Emergency Contact</li></ul>
+<ul><li>Vehicle Details (if applicable)</li></ul>
+<ul><li>Signature</li></ul>
+<h3>Step 5: Payment Authorization</h3>
+<p>> [!IMPORTANT]</p>
+<p>> - Confirm rate and charges (room rate, taxes, any add-ons).</p>
+<p>> - <strong>Credit card</strong>: Take imprint or verify online payment received.</p>
+<p>> - <strong>Cash</strong>: Accept cash deposit if policy allows.</p>
+<p>> - Explain payment process and when final billing occurs.</p>
+<p>> - Store payment method in system (<strong>don't write down card details</strong>).</p>
+<h3>Step 6: Check-In in System</h3>
+<p>1. Open the booking in HOCC.</p>
+<p>2. Click "<strong>Check-In</strong>".</p>
+<p>3. Confirm room number.</p>
+<p>4. Enter any Special Notes (late checkout requested, VIP, frequent guest, etc.).</p>
+<p>5. Click "<strong>Confirm Check-In</strong>".</p>
+<p>6. Guest status changes from "Pending check-in" to "Checked In".</p>
+<h3>Step 7: Provide Key Card/Keys</h3>
+<ul><li>Hand key card or physical key.</li></ul>
+<ul><li>Explain any access codes or restrictions.</li></ul>
+<ul><li>Provide keypad codes for parking, gym, or other areas.</li></ul>
+<h3>Step 8: Provide Information</h3>
+<ul><li>Show room location on map (if available).</li></ul>
+<ul><li>Explain amenities:</li></ul>
+<ul><li>Gym, pool, restaurant, bar locations</li></ul>
+<ul><li>WiFi name and password</li></ul>
+<ul><li>Room service hours</li></ul>
+<ul><li>Emergency procedures.</li></ul>
+<ul><li>Checkout time (usually 11 AM).</li></ul>
+<ul><li>Provide emergency contact number.</li></ul>
+<ul><li>Leave contact number card in room.</li></ul>
+<h3>Step 9: Final Greeting</h3>
+<ul><li>Wish them a comfortable stay.</li></ul>
+<ul><li>Offer assistance: *"If you need anything, just call the front desk or dial 0"*.</li></ul>
+<ul><li>Provide hotel information sheet.</li></ul>
+<h2>Online Check-In</h2>
+<p>Some guests complete check-in online before arrival. When they arrive:</p>
+<p>1. System shows status as "<strong>Pre-checked in</strong>".</p>
+<p>2. Verify their identity.</p>
+<p>3. Collect ID if required by policy.</p>
+<p>4. Provide key card/keys.</p>
+<p>5. Confirm arrival in system by clicking "<strong>Complete Check-In</strong>".</p>
+<p>6. Brief them on amenities and house rules.</p>
+<h1>6. Guest Check-Out Process</h1>
+<h2>Advance Checkout Notifications</h2>
+<p><strong>The day before checkout:</strong></p>
+<ul><li>Check **Today's Departures** on Dashboard.</li></ul>
+<ul><li>Review checkout status.</li></ul>
+<ul><li>Note any pending balances or special billing.</li></ul>
+<p><strong>Morning of checkout:</strong></p>
+<ul><li>Verify room cleanliness from housekeeping.</li></ul>
+<ul><li>Confirm all charges are itemized.</li></ul>
+<ul><li>Be ready to answer billing questions.</li></ul>
+<h2>Step-by-Step Check-Out</h2>
+<h3>Step 1: Guest Initiates Checkout</h3>
+<ul><li>Guest approaches desk or calls for checkout assistance.</li></ul>
+<ul><li>Or you may proactively offer checkout service as departure time approaches.</li></ul>
+<h3>Step 2: Verify Guest and Room</h3>
+<ul><li>Confirm guest name and room number.</li></ul>
+<ul><li>Pull up booking in system.</li></ul>
+<h3>Step 3: Review Final Bill</h3>
+<p>1. Click "<strong>View Folio</strong>" in the booking.</p>
+<p>2. Review all charges:</p>
+<ul><li>Room charges</li></ul>
+<ul><li>F&B (restaurant, room service charges)</li></ul>
+<ul><li>Parking fees</li></ul>
+<ul><li>Add-ons or packages</li></ul>
+<ul><li>Taxes and service charges</li></ul>
+<p>3. Explain any charges guest questions.</p>
+<p>4. Address any billing disputes or adjustments.</p>
+<h3>Step 4: Handle Payments</h3>
+<ul><li>Explain total amount due.</li></ul>
+<ul><li>Process payment:</li></ul>
+<ul><li>**Credit card already on file**: Charge the registered card.</li></ul>
+<ul><li>**Different card**: Take new payment method.</li></ul>
+<ul><li>**Cash**: Accept and provide change.</li></ul>
+<ul><li>**Company billing**: Generate invoice for corporate guest.</li></ul>
+<ul><li>Provide itemized receipt.</li></ul>
+<ul><li>Confirm payment processed successfully.</li></ul>
+<h3>Step 5: System Check-Out</h3>
+<p>1. Click "<strong>Check-Out</strong>" in the booking.</p>
+<p>2. Mark room as "<strong>Check-Out Complete</strong>".</p>
+<p>3. Verify all charges are marked as paid.</p>
+<p>4. Click "<strong>Confirm Checkout</strong>".</p>
+<p>5. System will mark room for housekeeping cleaning.</p>
+<h3>Step 6: Final Remarks</h3>
+<ul><li>Thank them for their stay.</li></ul>
+<ul><li>Mention specific positive experiences if known: *"We hope you enjoyed the pool! Thank you for staying with us."*</li></ul>
+<ul><li>Invite them back: *"We'd love to see you again. Safe travels!"*</li></ul>
+<ul><li>If dissatisfied, take their feedback: *"I'm sorry to hear that. Your feedback helps us improve. May I have your email?"*</li></ul>
+<h3>Step 7: Post-Checkout Tasks</h3>
+<ul><li>Ensure housekeeping is notified of checkout (system does this automatically).</li></ul>
+<ul><li>Mark room as "Dirty" or "Housekeeping" in Room View.</li></ul>
+<ul><li>Process any lost and found items (see hotel protocol).</li></ul>
+<h2>Late Checkout Requests</h2>
+<p>Guest wants to checkout later than standard time (usually 11 AM):</p>
+<p>1. Check room status for afternoon check-ins:</p>
+<ul><li>**If no arrival that day**: Approve for free (based on policy).</li></ul>
+<ul><li>**If arrival same day**: Charge 50% of daily rate (hotel policy may vary).</li></ul>
+<p>2. Update checkout time in booking.</p>
+<p>3. Notify housekeeping of new checkout time.</p>
+<p>4. Update room status in <strong>Room View</strong>.</p>
+<p>5. Confirm new checkout time with guest.</p>
+<h1>7. Room Management</h1>
+<h2>Understanding Room Status</h2>
+<table>
+<tr><th>Status</th><th>Meaning</th><th>Action</th></tr>
+<tr><td>**Available**</td><td>Room is clean and ready for guest</td><td>Can assign to incoming guest</td></tr>
+<tr><td>**Occupied**</td><td>Guest is currently in room</td><td>Do not enter without permission</td></tr>
+<tr><td>**Dirty**</td><td>Guest has checked out, needs cleaning</td><td>Assign to housekeeping</td></tr>
+<tr><td>**Housekeeping**</td><td>Being cleaned by housekeeping staff</td><td>Not available for assignment</td></tr>
+<tr><td>**Clean**</td><td>Housekeeping completed cleaning</td><td>Ready for guests</td></tr>
+<tr><td>**Blocked**</td><td>Room unavailable (maintenance, reserved)</td><td>Cannot assign to guests</td></tr>
+<tr><td>**Maintenance**</td><td>Room needs repairs or maintenance</td><td>Coordinate with maintenance team</td></tr>
+</table>
+<h2>Room View Module</h2>
+<p>The <strong>Room View</strong> provides a visual floor plan of your hotel:</p>
+<p>1. Go to <strong>Room View</strong> from sidebar.</p>
+<p>2. See all rooms displayed with color coding:</p>
+<ul><li>🟢 **Green**: Available (ready for check-in)</li></ul>
+<ul><li>🔵 **Blue**: Occupied (guest currently in room)</li></ul>
+<ul><li>🟡 **Yellow**: Housekeeping (being cleaned)</li></ul>
+<ul><li>🔴 **Red**: Blocked or Maintenance</li></ul>
+<ul><li>🔘 **Gray**: Unavailable or offline</li></ul>
+<h2>Assigning Rooms Manually</h2>
+<p>When a guest arrives without a pre-assigned room:</p>
+<p>1. Open their booking.</p>
+<p>2. Click "<strong>Assign Room</strong>".</p>
+<p>3. View available rooms with their type and amenities.</p>
+<p>4. Consider:</p>
+<ul><li>Room type match (single, double, suite)</li></ul>
+<ul><li>Guest preferences (floor level, view, quiet area)</li></ul>
+<ul><li>Upselling opportunity (upgrade available?)</li></ul>
+<p>5. Click room to assign.</p>
+<p>6. Confirm assignment.</p>
+<p>7. Proceed with check-in.</p>
+<h2>Blocking/Unblocking Rooms</h2>
+<p><strong>When to block a room:</strong></p>
+<ul><li>Maintenance needed</li></ul>
+<ul><li>Room reserved for staff</li></ul>
+<ul><li>Room being prepared for special event</li></ul>
+<p><strong>How to block:</strong></p>
+<p>1. Go to <strong>Room View</strong>.</p>
+<p>2. Click on the room.</p>
+<p>3. Select "<strong>Block Room</strong>".</p>
+<p>4. Enter reason: "Maintenance", "Staff", "Renovation", etc.</p>
+<p>5. Set block duration.</p>
+<p>6. Click "<strong>Apply Block</strong>".</p>
+<p><strong>How to unblock:</strong></p>
+<p>1. Click on blocked room.</p>
+<p>2. Select "<strong>Unblock Room</strong>".</p>
+<p>3. Verify room is clean and ready.</p>
+<p>4. Click "<strong>Confirm</strong>".</p>
+<p>5. Room becomes available again.</p>
+<h2>Room Transfers</h2>
+<p>If a guest needs to move to a different room:</p>
+<p>1. Go to guest's booking in <strong>Bookings</strong>.</p>
+<p>2. Click "<strong>Change Room</strong>".</p>
+<p>3. Select new room from available options.</p>
+<p>4. Reason: guest request, upgrade, or issue resolution.</p>
+<p>5. System logs the transfer.</p>
+<p>6. Notify housekeeping to prepare new room.</p>
+<p>7. Arrange bellhop assistance if needed.</p>
+<p>8. Inform guest of new room number and location.</p>
+<h1>8. Stay Management and Guest Services</h1>
+<h2>Guest Service Requests</h2>
+<p>Guests may request various services during their stay.</p>
+<h3>How to Handle Service Requests</h3>
+<p>1. Guest calls front desk or uses mobile app to request service.</p>
+<p>2. Open the booking in <strong>Stay Management</strong>.</p>
+<p>3. Click "<strong>Add Service Request</strong>" or "<strong>New Request</strong>".</p>
+<p>4. Select service type:</p>
+<ul><li>**Room Service** (extra towels, toiletries, linens)</li></ul>
+<ul><li>**Housekeeping** (immediate cleaning, turndown service)</li></ul>
+<ul><li>**Maintenance** (AC/heating, plumbing, electrical issues)</li></ul>
+<ul><li>**Concierge** (restaurant reservations, tickets, recommendations)</li></ul>
+<ul><li>**Wake-up call**</li></ul>
+<ul><li>**Extra bedding or crib request**</li></ul>
+<p>5. Add Priority Level:</p>
+<ul><li>**Urgent**: Within 15 minutes (issues affecting comfort)</li></ul>
+<ul><li>**High**: Within 1 hour (time-sensitive requests)</li></ul>
+<ul><li>**Normal**: Within 4 hours (non-urgent requests)</li></ul>
+<p>6. Add any Special Notes:</p>
+<ul><li>*"Guest is elderly, needs assistance"*</li></ul>
+<ul><li>*"Guest has allergy to strong cleaning products"*</li></ul>
+<ul><li>*"VIP guest, treat with priority"*</li></ul>
+<p>7. Assign to appropriate department (housekeeping, maintenance, room service).</p>
+<p>8. Click "<strong>Submit Request</strong>".</p>
+<p>9. Track completion in <strong>Task Tracking</strong> module.</p>
+<h2>In-House Guest Communication</h2>
+<h3>Contacting Guests</h3>
+<p>1. Open booking in <strong>Stay Management</strong>.</p>
+<p>2. Click "<strong>Send Message</strong>".</p>
+<p>3. Choose channel:</p>
+<ul><li>**SMS** (if mobile number registered)</li></ul>
+<ul><li>**Email** (check-in confirmation, special messages)</li></ul>
+<ul><li>**WhatsApp** (if integration active)</li></ul>
+<ul><li>**Hotel Phone**: Call room directly</li></ul>
+<p>4. Write message professionally.</p>
+<p>5. Send immediately or schedule for later.</p>
+<p><strong>Example messages:</strong></p>
+<p>> "Reminder: Room service is available until 11 PM. Please dial 0 to order."</p>
+<p>> "Your laundry service will be delivered at 2 PM today."</p>
+<p>> "Early breakfast available tomorrow at 6 AM. Would you like a reservation?"</p>
+<h3>Handling Special Requests</h3>
+<ul><li>**Note in booking**: Guest celebrates anniversary/birthday.</li></ul>
+<ul><li>**VIP status**: Coordinate special amenities with management.</li></ul>
+<ul><li>**Business traveler**: Offer meeting room, extended WiFi bandwidth.</li></ul>
+<ul><li>**Family with children**: Ensure quiet room, provide crib if requested.</li></ul>
+<h2>Upgrading Guests</h2>
+<h3>Scenarios for Upgrades</h3>
+<ul><li>Guest loyalty or frequent visitor</li></ul>
+<ul><li>Available better room at no extra cost</li></ul>
+<ul><li>As apology for service issue</li></ul>
+<ul><li>Birthday or anniversary</li></ul>
+<h3>Process</h3>
+<p>1. Verify available upgraded room type.</p>
+<p>2. Inform guest of upgrade opportunity: <em>"We have a complimentary upgrade to a deluxe room. Would you like it?"</em></p>
+<p>3. If guest accepts:</p>
+<ul><li>Update room in booking.</li></ul>
+<ul><li>Adjust charges if necessary (usually no extra charge for upgrades).</li></ul>
+<ul><li>Notify housekeeping of room transfer.</li></ul>
+<ul><li>Inform bellhop to assist with transfer.</li></ul>
+<p>4. Personal delivery to new room shows hospitality.</p>
+<p>5. Document in booking notes as goodwill gesture.</p>
+<h1>9. Payment Processing</h1>
+<h2>Payment Methods</h2>
+<p>HOCC supports multiple payment options:</p>
+<table>
+<tr><th>Method</th><th>Process</th><th>Notes</th></tr>
+<tr><td>**Credit Card**</td><td>Authorization at check-in, charge at checkout</td><td>Store payment method securely</td></tr>
+<tr><td>**Debit Card**</td><td>Same as credit card</td><td>Confirm card holder's name</td></tr>
+<tr><td>**Cash**</td><td>Accept at check-in, may require deposit</td><td>Keep secure, issue receipt</td></tr>
+<tr><td>**Bank Transfer**</td><td>For corporate/advance bookings</td><td>Share bank details, track receipt</td></tr>
+<tr><td>**Digital Wallets**</td><td>Apple Pay, Google Pay, UPI (if integrated)</td><td>Instant verification</td></tr>
+<tr><td>**Cheque**</td><td>Corporate/business guests only</td><td>Requires post-dating or clearing time</td></tr>
+<tr><td>**Company Billing**</td><td>For corporate account holders</td><td>Generate invoice, send to company</td></tr>
+</table>
+<h2>Processing Payment at Check-In</h2>
+<h3>Credit/Debit Card</h3>
+<p>1. Open booking.</p>
+<p>2. Click "<strong>Add Payment Method</strong>" or "<strong>Authorize Payment</strong>".</p>
+<p>3. Enter card number, expiry, CVV (or use card machine reader).</p>
+<p>4. Enter cardholder name and amount.</p>
+<p>5. Click "<strong>Authorize</strong>".</p>
+<p>6. Save the payment method for checkout.</p>
+<p>> [!IMPORTANT]</p>
+<p>> Never write down full card details; use system only.</p>
+<h3>Cash Payment</h3>
+<p>1. Click "<strong>Add Payment</strong>" in booking.</p>
+<p>2. Select "<strong>Cash</strong>" as payment method.</p>
+<p>3. Enter amount.</p>
+<p>4. Count cash carefully.</p>
+<p>5. Issue receipt (system generates).</p>
+<p>6. Store cash securely.</p>
+<p>> [!NOTE]</p>
+<p>> Cash deposits may be held until checkout for incidental charges.</p>
+<h3>Digital Payment</h3>
+<p>1. If guest prefers UPI or digital wallet:</p>
+<p>2. Generate payment link from system.</p>
+<p>3. Send via WhatsApp or email.</p>
+<p>4. Guest completes payment on their phone.</p>
+<p>5. Confirm receipt in system.</p>
+<p>6. System confirms payment processed.</p>
+<h2>Processing Payment at Checkout</h2>
+<p>1. Pull up final bill by clicking "<strong>View Folio</strong>".</p>
+<p>2. Review all charges with guest.</p>
+<p>3. Discuss payment method:</p>
+<ul><li>**Pre-authorized card**: Charge automatically.</li></ul>
+<ul><li>**New method**: Take payment now.</li></ul>
+<p>4. Enter final payment amount.</p>
+<p>5. Process payment.</p>
+<p>6. Issue itemized receipt showing:</p>
+<ul><li>Guest name and room number</li></ul>
+<ul><li>Check-in and check-out dates</li></ul>
+<ul><li>Room rate, taxes, charges</li></ul>
+<ul><li>Payment method and amount</li></ul>
+<ul><li>Balance (if any)</li></ul>
+<p>7. Guest should receive email receipt (system sends automatically).</p>
+<h2>Handling Payment Issues</h2>
+<h3>Guest Questions Charges</h3>
+<ul><li>Remain calm and professional.</li></ul>
+<ul><li>Review bill line-by-line:</li></ul>
+<ul><li>Point to room rate breakdown.</li></ul>
+<ul><li>Explain F&B charges (restaurant, room service, bar).</li></ul>
+<ul><li>Detail taxes and service charges.</li></ul>
+<ul><li>Show any package inclusions.</li></ul>
+<ul><li>If charge is wrong:</li></ul>
+<ul><li>Apologize for error.</li></ul>
+<ul><li>Correct immediately in system.</li></ul>
+<ul><li>Issue corrected bill.</li></ul>
+<ul><li>If guest disputes legitimately:</li></ul>
+<ul><li>Offer adjustment or discount.</li></ul>
+<ul><li>Escalate to manager if significant.</li></ul>
+<ul><li>Document in booking notes.</li></ul>
+<h3>Card Declined</h3>
+<ul><li>Inform guest politely: *"It appears your card was declined. May I try another payment method?"*</li></ul>
+<ul><li>Options:</li></ul>
+<ul><li>Try different card.</li></ul>
+<ul><li>Offer cash option.</li></ul>
+<ul><li>For corporate guests: email invoice to company.</li></ul>
+<ul><li>Contact payment processor for authorization issues.</li></ul>
+<ul><li>**Do not mention insufficient funds publicly.**</li></ul>
+<ul><li>Document declined card details in booking (encrypted).</li></ul>
+<h3>Late Payment or Outstanding Balance</h3>
+<ul><li>At checkout, note any outstanding amount.</li></ul>
+<ul><li>Request payment for balance.</li></ul>
+<ul><li>If guest will pay later:</li></ul>
+<ul><li>Email invoice with payment terms.</li></ul>
+<ul><li>Request email confirmation of payment.</li></ul>
+<ul><li>Follow up if payment not received within 48 hours.</li></ul>
+<ul><li>Escalate to manager for collection if needed.</li></ul>
+<h2>Refund Processing</h2>
+<h3>Guest Eligible for Refund</h3>
+<ul><li>Cancellation with refund policy</li></ul>
+<ul><li>Billing error</li></ul>
+<ul><li>Service issue compensation</li></ul>
+<h3>How to Process Refund</h3>
+<p>1. Open booking in HOCC.</p>
+<p>2. Click "<strong>Process Refund</strong>".</p>
+<p>3. Enter refund amount.</p>
+<p>4. Select refund reason:</p>
+<ul><li>"Cancellation"</li></ul>
+<ul><li>"Billing Error"</li></ul>
+<ul><li>"Goodwill Gesture"</li></ul>
+<ul><li>"Service Issue"</li></ul>
+<p>5. Select refund method:</p>
+<ul><li>**Credit card**: Refund to original card (5-7 business days).</li></ul>
+<ul><li>**Cash**: Issue immediately.</li></ul>
+<ul><li>**Bank transfer**: Requires bank details.</li></ul>
+<p>6. Add notes if needed: <em>"Refund for early checkout due to flight change"</em>.</p>
+<p>7. Click "<strong>Process Refund</strong>".</p>
+<p>8. Issue receipt/confirmation to guest.</p>
+<h1>10. Guest Communication and AI Integration</h1>
+<h2>WhatsApp Communication</h2>
+<p>Your HOCC system can send and receive WhatsApp messages from guests.</p>
+<h3>Incoming WhatsApp Messages</h3>
+<p>1. Guest WhatsApp appears in "<strong>AI Conversations</strong>" on Dashboard.</p>
+<p>2. Click message to open conversation thread.</p>
+<p>3. Read guest message/request.</p>
+<p>4. Respond promptly (aim for <5 minutes).</p>
+<p>5. If complex issue: escalate to manager or department head.</p>
+<h3>Sending WhatsApp to Guest</h3>
+<p>1. Open booking in HOCC.</p>
+<p>2. Click "<strong>Send WhatsApp</strong>".</p>
+<p>3. Compose message:</p>
+<ul><li>Keep professional but warm tone.</li></ul>
+<ul><li>Use guest name.</li></ul>
+<ul><li>Address specific request.</li></ul>
+<ul><li>Provide contact for follow-up.</li></ul>
+<p>4. <strong>Examples</strong>:</p>
+<p>> "Hi Rajesh, welcome to Hotel Paradise! Your room 412 is ready. WiFi password is 'Paradise123'. Any questions, call 0."</p>
+<p>> "Hi Sarah, we've arranged your 2:30 PM spa appointment. Therapist will meet you at the spa at 2:25 PM."</p>
+<p>5. Send immediately.</p>
+<h3>Escalating Complex Issues</h3>
+<ul><li>If guest has complaint or complex request:</li></ul>
+<ul><li>Click "**Escalate to Manager**".</li></ul>
+<ul><li>Select issue category: complaint, special request, emergency.</li></ul>
+<ul><li>Manager receives notification.</li></ul>
+<ul><li>You remain in conversation for follow-up.</li></ul>
+<h2>Voice Call and Chatbot Integration</h2>
+<h3>Incoming Voice Calls</h3>
+<ul><li>Guests may call for immediate assistance.</li></ul>
+<ul><li>AI Conversations logs show missed calls.</li></ul>
+<ul><li>Return calls promptly.</li></ul>
+<ul><li>Log the call in system by noting resolution.</li></ul>
+<h3>Web Chat</h3>
+<ul><li>Guests can use web chat on hotel website.</li></ul>
+<ul><li>Messages appear in AI Conversations.</li></ul>
+<ul><li>Respond professionally and helpfully.</li></ul>
+<ul><li>Transfer to specific department if needed (restaurant reservations, etc.).</li></ul>
+<h3>Chatbot for Common Questions</h3>
+<p>HOCC has integrated AI chatbot that may handle:</p>
+<ul><li>WiFi password inquiries</li></ul>
+<ul><li>Room service menu requests</li></ul>
+<ul><li>Checkout time confirmation</li></ul>
+<ul><li>Amenity location questions</li></ul>
+<p><strong>Your Role:</strong></p>
+<ul><li>Monitor if chatbot marks request as "Handled" or "Escalate".</li></ul>
+<ul><li>Follow up on escalations from chatbot.</li></ul>
+<ul><li>Provide human touch for complex requests.</li></ul>
+<h1>11. Common Issues and Troubleshooting</h1>
+<h2>System and Login Issues</h2>
+<table>
+<tr><th>Problem</th><th>Solution</th></tr>
+<tr><td>**Cannot Log In**</td><td>Verify internet, check Caps Lock, use "Forgot Password", clear browser cache (Ctrl+Shift+Delete), or contact IT.</td></tr>
+<tr><td>**Session Timed Out**</td><td>Log in again (timeout occurs after 30 mins inactivity). **Never leave desk unlocked.**</td></tr>
+<tr><td>**Page Loads Slowly**</td><td>Check internet speed, close tabs, refresh (Ctrl+R), or try relogging. Contact IT if persistent.</td></tr>
+</table>
+<h2>Booking Issues</h2>
+<h3>Cannot Find Guest Booking</h3>
+<ul><li>Search by different name variations (Smith vs. Smythe).</li></ul>
+<ul><li>Search by booking confirmation number.</li></ul>
+<ul><li>Search by email address.</li></ul>
+<ul><li>Check if booking is under different name (travel agency, company).</li></ul>
+<ul><li>Verify correct hotel location (if multi-property hotel).</li></ul>
+<ul><li>Check date range is correct.</li></ul>
+<h3>Room Not Available for Dates</h3>
+<ul><li>All rooms of that type are booked.</li></ul>
+<ul><li>**Options**:</li></ul>
+<ul><li>Suggest alternative room type (upgrade).</li></ul>
+<ul><li>Suggest alternate dates.</li></ul>
+<ul><li>Check if cancelled booking is still showing (need refresh).</li></ul>
+<ul><li>Offer to join waitlist for room type.</li></ul>
+<h3>Cannot Modify Booking</h3>
+<ul><li>Verify guest hasn't already checked in (status is "Checked In").</li></ul>
+<ul><li>If modification affects rate, may require manager approval.</li></ul>
+<ul><li>For cancellation close to arrival: check cancellation policy.</li></ul>
+<ul><li>Escalate to manager if system won't allow modification.</li></ul>
+<h2>Payment Issues</h2>
+<h3>Card Authorization Failed</h3>
+<ul><li>Try running payment again.</li></ul>
+<ul><li>Request different card.</li></ul>
+<ul><li>Offer cash option.</li></ul>
+<ul><li>Check card isn't expired (look at expiry date).</li></ul>
+<ul><li>Card may have fraud protection: ask guest to contact their bank.</li></ul>
+<ul><li>For corporate: email invoice instead.</li></ul>
+<h3>Duplicate Charge Appeared</h3>
+<ul><li>Verify in **Ledger & Folio** if really duplicate.</li></ul>
+<ul><li>Check if it's one charge split into multiple lines (e.g., room + tax).</li></ul>
+<ul><li>Contact payment processor if truly duplicate.</li></ul>
+<ul><li>Escalate to manager for resolution.</li></ul>
+<h3>Refund Not Processed</h3>
+<ul><li>Check if refund was marked as "Processed" in system.</li></ul>
+<ul><li>Credit card refunds take 5-7 business days.</li></ul>
+<ul><li>Provide guest with refund receipt showing transaction reference.</li></ul>
+<ul><li>Escalate to manager if refund missing after 10 days.</li></ul>
+<h2>Guest Service Issues</h2>
+<h3>Guest Complaint About Room</h3>
+<ul><li>Listen empathetically: *"I understand your concern."*</li></ul>
+<ul><li>Note the issue (temperature, noise, cleanliness, smell, etc.).</li></ul>
+<ul><li>**Offer solutions**:</li></ul>
+<ul><li>**Temperature**: Call maintenance for AC/heating adjustment.</li></ul>
+<ul><li>**Noise**: Move to quieter room if available.</li></ul>
+<ul><li>**Cleanliness**: Call housekeeping immediately.</li></ul>
+<ul><li>**Damage**: Call maintenance, may charge if guest-caused.</li></ul>
+<ul><li>**For serious issues**:</li></ul>
+<ul><li>Offer room change.</li></ul>
+<ul><li>Manager may offer refund/discount.</li></ul>
+<ul><li>Document in booking for follow-up.</li></ul>
+<h3>Guest Lost Key Card</h3>
+<ul><li>Issue replacement key card immediately.</li></ul>
+<ul><li>Invalidate old card in system (for security).</li></ul>
+<ul><li>Charge guest replacement fee if hotel policy requires.</li></ul>
+<ul><li>Document in booking: *"Key card replaced, old card invalidated"*.</li></ul>
+<h3>Guest Wants Late Checkout</h3>
+<ul><li>Check if rooms available that afternoon (no incoming arrivals).</li></ul>
+<ul><li>**If available**: Approve free (good hospitality).</li></ul>
+<ul><li>**If rooms needed**: Charge 50% of daily rate (or full rate if house full).</li></ul>
+<ul><li>Update checkout time in system.</li></ul>
+<ul><li>Notify housekeeping of extended timeline.</li></ul>
+<ul><li>Confirm new time with guest: *"Your new checkout is at 2 PM. Enjoy your extended stay!"*</li></ul>
+<h3>Guest Locked Out of Room</h3>
+<ul><li>Verify guest identity (check booking, ask for ID).</li></ul>
+<ul><li>Issue temporary key card immediately.</li></ul>
+<ul><li>Suggest housekeeping check for open windows/damage risk.</li></ul>
+<ul><li>Apologize for inconvenience.</li></ul>
+<ul><li>Offer complimentary coffee or refreshment if long wait.</li></ul>
+<h1>12. Best Practices for Exceptional Service</h1>
+<h2>Professional Communication</h2>
+<h3>Greeting Guests</h3>
+<ul><li>Always smile and make eye contact.</li></ul>
+<ul><li>Use guest name: *"Good morning, Ms. Kapoor!"*</li></ul>
+<ul><li>Warm tone: *"Welcome back to [Hotel Name]!"*</li></ul>
+<ul><li>**Avoid**: *"Yeah,"* *"Huh,"* *"No problem"* — too casual.</li></ul>
+<h3>Professional Phrases</h3>
+<ul><li>✅ *"I'd be happy to help you with that."*</li></ul>
+<ul><li>✅ *"Let me find the best solution for you."*</li></ul>
+<ul><li>✅ *"Thank you for bringing this to my attention."*</li></ul>
+<ul><li>✅ *"I appreciate your patience."*</li></ul>
+<h3>Avoid These Phrases</h3>
+<ul><li>❌ *"That's not possible."* (Instead: *"Let me explore options for you."*)</li></ul>
+<ul><li>❌ *"It's not my job."* (Instead: *"Let me connect you with someone who can help."*)</li></ul>
+<ul><li>❌ *"Our system is down."* (Instead: *"I'll check that for you right now."*)</li></ul>
+<ul><li>❌ *"You should have…"* (Puts guest on defensive)</li></ul>
+<h2>Handling Difficult Guests</h2>
+<h3>Guest is Frustrated or Angry</h3>
+<p>1. <strong>Listen without interrupting</strong>.</p>
+<p>2. <strong>Acknowledge their feelings</strong>: <em>"I understand this is frustrating."</em></p>
+<p>3. <strong>Apologize for inconvenience</strong> (not necessarily fault).</p>
+<p>4. <strong>Take action</strong>: <em>"Here's what I'm going to do…"</em></p>
+<p>5. <strong>Follow up</strong>: <em>"I'll check on this by 2 PM and update you."</em></p>
+<p>6. <strong>Empower yourself</strong>: You can offer small gestures (complimentary coffee, discount).</p>
+<p>7. <strong>Escalate if needed</strong>: Don't hesitate to involve manager.</p>
+<h3>Example Difficult Scenario</h3>
+<ul><li>**Guest**: *"This room is freezing and I told you yesterday!"*</li></ul>
+<ul><li>**Response**: *"I sincerely apologize. Let me call maintenance immediately. Can you give me 15 minutes to get this fixed, or would you prefer a room change?"*</li></ul>
+<ul><li>**Action**: Call maintenance immediately, give guest update, follow up after resolution.</li></ul>
+<h2>Upselling Opportunities</h2>
+<p><strong>Golden Rule</strong>: Suggest only if genuinely valuable to guest. Don't push sales.</p>
+<h3>At Check-In</h3>
+<ul><li>*"Would you like to arrange a spa appointment during your stay?"*</li></ul>
+<ul><li>*"Our restaurant has excellent reviews. Can I make a dinner reservation for you?"*</li></ul>
+<ul><li>*"Would you like late checkout tomorrow? It's ₹500 additional."*</li></ul>
+<h3>During Stay</h3>
+<ul><li>If guest mentions visiting a location: *"I can help arrange transportation."*</li></ul>
+<ul><li>If guest compliments food: *"I'm glad you enjoyed breakfast! Dinner service is 6-10 PM in our restaurant."*</li></ul>
+<h3>At Checkout</h3>
+<ul><li>*"We have a special rate if you'd like to book your next stay now."*</li></ul>
+<ul><li>*"Would you like to join our loyalty program for exclusive benefits?"*</li></ul>
+<h2>Attention to Detail</h2>
+<p><strong>Creating Memorable Experiences:</strong></p>
+<ul><li>**Remember repeat guests**: *"Welcome back, Mr. Johnson! Hope you enjoyed your last stay."*</li></ul>
+<ul><li>**Note preferences**: Guest prefers non-smoking, high floor? Assign accordingly.</li></ul>
+<ul><li>**Personalize checkout**: *"Hope you enjoyed the pool! We look forward to seeing you next time."*</li></ul>
+<ul><li>**Follow up on issues**: If guest had AC problem, check at checkout: *"Is your room temperature comfortable now?"*</li></ul>
+<ul><li>**Recognize special occasions**:</li></ul>
+<ul><li>**Birthday celebration**: *"Happy birthday! We've arranged complimentary dessert in the restaurant."*</li></ul>
+<ul><li>**Anniversary**: *"Congratulations on your anniversary! Enjoy dinner on us tonight."*</li></ul>
+<h2>Technology Etiquette</h2>
+<ul><li>**Minimize personal phone use**.</li></ul>
+<ul><li>Don't chat with colleagues about personal matters.</li></ul>
+<ul><li>Always prioritize guests over computer work.</li></ul>
+<ul><li>If on computer, look up when guest approaches.</li></ul>
+<ul><li>Use computer to solve guest problems, not for distraction.</li></ul>
+<ul><li>**Creating Efficient Experience**:</li></ul>
+<ul><li>Keep keyboard/mouse facing forward.</li></ul>
+<ul><li>Minimize scrolling and searching time.</li></ul>
+<ul><li>Have common passwords/info easily accessible.</li></ul>
+<ul><li>Use quick keyboard shortcuts to speed up processes.</li></ul>
+<h2>Health and Hygiene</h2>
+<ul><li>**During Service**:</li></ul>
+<ul><li>Wash hands before shift and between guest interactions.</li></ul>
+<ul><li>Don't touch face while handling items for guests.</li></ul>
+<ul><li>Keep uniform clean and professional.</li></ul>
+<ul><li>Use hand sanitizer between transactions.</li></ul>
+<ul><li>Sneeze/cough into elbow, not hand.</li></ul>
+<ul><li>**Handling Payment**:</li></ul>
+<ul><li>Use contactless payment when available.</li></ul>
+<ul><li>Sanitize card machine regularly.</li></ul>
+<ul><li>Don't lick fingers when handling cards or cash.</li></ul>
+<ul><li>Avoid touching face after handling cash.</li></ul>
+<h2>End-of-Shift Checklist</h2>
+<p>Before Leaving Your Shift:</p>
+<ul><li>[ ] Log out of HOCC (security)</li></ul>
+<ul><li>[ ] Review any "Pending Checkout" guests and follow up</li></ul>
+<ul><li>[ ] Check "Pending Tasks" and ensure housekeeping assigned</li></ul>
+<ul><li>[ ] Review "AI Conversations" for any unanswered messages</li></ul>
+<ul><li>[ ] Note any "Overdue Tasks" for next shift manager</li></ul>
+<ul><li>[ ] Clear desk of guest information (don't leave papers)</li></ul>
+<ul><li>[ ] Inform next shift of:</li></ul>
+<ul><li>Any VIP guests arriving</li></ul>
+<ul><li>Any guest issues to monitor</li></ul>
+<ul><li>Any pending maintenance or requests</li></ul>
+<ul><li>Any high-value bookings requiring attention</li></ul>
+<ul><li>[ ] Lock up any cash or valuables</li></ul>
+<ul><li>[ ] Log out of all systems</li></ul>
+<h2>Continuous Improvement</h2>
+<ul><li>**Learning From Feedback**:</li></ul>
+<ul><li>If guest provides feedback (positive or negative), document it.</li></ul>
+<ul><li>Share positive feedback with team.</li></ul>
+<ul><li>For complaints:</li></ul>
+<ul><li>Thank guest: *"Thank you for your feedback."*</li></ul>
+<ul><li>Listen and understand root cause.</li></ul>
+<ul><li>Share with manager to prevent future issues.</li></ul>
+<ul><li>Follow up if appropriate: *"We've made changes based on your feedback."*</li></ul>
+<ul><li>**Staying Updated**:</li></ul>
+<ul><li>Attend hotel training sessions.</li></ul>
+<ul><li>Read monthly operational updates.</li></ul>
+<ul><li>Learn about new hotel services/packages.</li></ul>
+<ul><li>Familiarize yourself with system updates.</li></ul>
+<ul><li>Ask manager for guidance on unclear procedures.</li></ul>
+<h1>13. Quick Reference and Appendix</h1>
+<h2>Most Common Workflows</h2>
+<ul><li>**Guest Arrives (No Pre-Check-In)**:</li></ul>
+<p>Greeting → Verify Booking → Assign Room → Registration → Payment → System Check-In → Key/Information → Welcome</p>
+<ul><li>**Guest Checks Out**:</li></ul>
+<p>Initiate Checkout → Review Bill → Payment → System Checkout → Farewell → Housekeeping Notification</p>
+<ul><li>**Handle Guest Request**:</li></ul>
+<p>Note Request → Enter in System → Assign to Department → Track → Notify Guest of Completion</p>
+<ul><li>**Guest Complaint**:</li></ul>
+<p>Listen → Acknowledge → Apologize → Take Action → Follow Up → Document</p>
+<h2>Emergency Contacts</h2>
+<p>Keep manager's contact number handy for:</p>
+<ul><li>System errors</li></ul>
+<ul><li>Payment processing issues</li></ul>
+<ul><li>Difficult guest situations</li></ul>
+<ul><li>Security concerns</li></ul>
+<ul><li>Maintenance emergencies</li></ul>
+<h2>System Shortcuts</h2>
+<ul><li>**Alt+T**: Open Tasks</li></ul>
+<ul><li>**Ctrl+F**: Search in page</li></ul>
+<ul><li>**Ctrl+R**: Refresh page</li></ul>
+<ul><li>**Ctrl+Shift+Delete**: Clear cache (if system slow)</li></ul>
+<ul><li>**Tab**: Navigate between form fields</li></ul>
+<h2>Important Policies to Remember</h2>
+<ul><li>**Check-in Time**: 2:00 PM (unless early check-in available)</li></ul>
+<ul><li>**Checkout Time**: 11:00 AM (standard)</li></ul>
+<ul><li>**Late Checkout**: 50% of daily rate (or free if no afternoon arrivals)</li></ul>
+<ul><li>**Cancellation**: Review booking for cancellation policy before confirming cancellations</li></ul>
+<ul><li>**Key Card Loss**: Guest may be charged replacement fee</li></ul>
+<ul><li>**Room Damage**: Charge guest if damage is guest-caused</li></ul>
+<ul><li>**Housekeeping**: Immediately communicate any room issues to housekeeping supervisor</li></ul>
+<ul><li>**Escalations**: Always involve manager for refunds >₹500, guest complaints, or policy exceptions</li></ul>
+<h2>Appendix: Useful Terminology</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>**Folio**</td><td>Guest's itemized bill/invoice</td></tr>
+<tr><td>**Walk-in**</td><td>Guest arriving without reservation</td></tr>
+<tr><td>**No-show**</td><td>Booked guest who doesn't arrive</td></tr>
+<tr><td>**Double booking**</td><td>Two bookings for same room same night</td></tr>
+<tr><td>**Overbooking**</td><td>More bookings than available rooms</td></tr>
+<tr><td>**Occupancy**</td><td>Percentage of rooms occupied</td></tr>
+<tr><td>**ADR**</td><td>Average Daily Rate (average room price)</td></tr>
+<tr><td>**RevPAR**</td><td>Revenue Per Available Room</td></tr>
+<tr><td>**F&B**</td><td>Food & Beverage (restaurant/bar services)</td></tr>
+<tr><td>**Concierge**</td><td>Guest service/information desk</td></tr>
+<tr><td>**Bellhop**</td><td>Staff who helps with luggage</td></tr>
+<tr><td>**Turndown**</td><td>Evening room service (refreshing room, preparing for night)</td></tr>
+<tr><td>**Amenities**</td><td>Hotel facilities and services (pool, gym, WiFi, etc.)</td></tr>
+<tr><td>**VIP**</td><td>Very Important Person (priority service)</td></tr>
+<tr><td>**Corporate Rate**</td><td>Special rate for business/company guests</td></tr>
+<tr><td>**Housekeeping**</td><td>Cleaning and room maintenance staff</td></tr>
+</table>
+<h2>Final Notes</h2>
+<p>This training manual provides comprehensive coverage of front desk operations using HOCC by GydeXP. However:</p>
+<ul><li>**Every situation is unique**: Use your judgment and escalate when uncertain.</li></ul>
+<ul><li>**Guest satisfaction is paramount**: Bend rules slightly for exceptional service when safe to do so.</li></ul>
+<ul><li>**Manager is your resource**: Don't hesitate to ask for guidance.</li></ul>
+<ul><li>**Continuous learning**: HOCC updates may add new features; stay current.</li></ul>
+<ul><li>**You represent the hotel**: Professional, courteous service creates lasting impressions.</li></ul>
+<p><strong>Version</strong>: 1.0 (January 2026)</p>
+<p><strong>Created by</strong>: GydeXP Training Team</p>
+</body></html>

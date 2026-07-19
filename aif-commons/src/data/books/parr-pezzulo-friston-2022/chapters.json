@@ -1,0 +1,25 @@
+[
+  {
+    "book": "parr-pezzulo-friston-2022",
+    "title": "Active Inference",
+    "subtitle": "The Free Energy Principle in Mind, Brain, and Behavior",
+    "authors": ["Thomas Parr", "Giovanni Pezzulo", "Karl J. Friston"],
+    "year": 2022,
+    "publisher": "MIT Press",
+    "field": "AIF Core",
+    "coverColor": "#059669",
+    "chapters": [
+      { "index": 1, "title": "Overview", "concepts": ["Active Inference", "Free Energy Principle", "Generative Model", "Markov Blanket"], "key_equations": [], "key_papers": [], "summary": "A birds-eye view of the book. Introduces active inference as a unified theory of brain and behavior." },
+      { "index": 2, "title": "The Basics of Active Inference", "concepts": ["Variational Free Energy", "Surprisal", "Prior Belief", "Posterior Belief", "KL Divergence"], "key_equations": ["F ≥ -ln P(o)"], "key_papers": [], "summary": "The mathematical core. Derives variational free energy and shows how minimizing it approximates Bayesian inference." },
+      { "index": 3, "title": "The Generative Model", "concepts": ["Generative Model", "A Matrix", "B Matrix", "C Matrix", "D Matrix", "Hierarchical Inference"], "key_equations": [], "key_papers": [], "summary": "Building the generative model from first principles. The POMDP formulation with A/B/C/D structure." },
+      { "index": 4, "title": "Belief Updating", "concepts": ["Posterior Belief", "Variational Inference", "Predictive Coding", "Precision"], "key_equations": [], "key_papers": [], "summary": "How agents update their beliefs through variational message passing and predictive coding." },
+      { "index": 5, "title": "Active Inference and Action", "concepts": ["Expected Free Energy", "Policy", "Pragmatic Value", "Epistemic Value", "Softmax Precision"], "key_equations": ["G(π) = E_Q[ln Q(s,θ|π) - ln P(o,s,θ|π)]"], "key_papers": [], "summary": "The action selection chapter. Policies minimize expected free energy — combining epistemic and pragmatic imperatives." },
+      { "index": 6, "title": "Perception, Attention, and Emotion", "concepts": ["Predictive Coding", "Precision", "Hierarchical Inference", "Interoception"], "key_equations": [], "key_papers": [], "summary": "Applications to psychology. Attention as precision weighting; emotion as interoceptive active inference." },
+      { "index": 7, "title": "Learning and Memory", "concepts": ["Generative Model", "Prior Belief", "Posterior Belief", "Variational Inference"], "key_equations": [], "key_papers": [], "summary": "How generative model parameters are updated through experience — learning as model optimization." },
+      { "index": 8, "title": "Habits, Policies, and Agency", "concepts": ["Policy", "Expected Free Energy", "Pragmatic Value", "Active Inference"], "key_equations": [], "key_papers": [], "summary": "The transition from deliberative to habitual action under active inference. Agency as nested policy inference." },
+      { "index": 9, "title": "Structure Learning and Model Complexity", "concepts": ["Generative Model", "Variational Free Energy", "KL Divergence", "Bayesian Mechanics"], "key_equations": [], "key_papers": [], "summary": "Model selection under the FEP. Occam's razor formalized as minimizing complexity while maximizing accuracy." },
+      { "index": 10, "title": "Active Inference in the Real World", "concepts": ["Active Inference", "Allostasis", "Interoception", "Morphogenesis", "Autopoiesis"], "key_equations": [], "key_papers": [], "summary": "Broader applications: clinical neuroscience, psychiatry, robotics, and the origins of life." },
+      { "index": 11, "title": "Frontiers of Active Inference", "concepts": ["Bayesian Mechanics", "Enactivism", "Non-Equilibrium Steady State", "RxInfer.jl"], "key_equations": [], "key_papers": [], "summary": "Future directions: Bayesian mechanics, multi-scale inference, social cognition, and artificial active inference systems." }
+    ]
+  }
+]

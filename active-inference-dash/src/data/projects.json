@@ -1,0 +1,26 @@
+{
+  "columns": ["Ideas", "Researching", "Building", "Writing", "Deployed"],
+  "projects": [
+    {
+      "id": "p1",
+      "title": "Grid-World Foraging Agent",
+      "status": "Building",
+      "description": "Implement a discrete active inference agent in pymdp that navigates a grid to find reward states while avoiding traps.",
+      "tags": ["pymdp", "discrete", "python"]
+    },
+    {
+      "id": "p2",
+      "title": "Continuous FEP Bridge",
+      "status": "Researching",
+      "description": "Read Friston's Langevin dynamics papers to map biological continuous time processes to computational equivalents.",
+      "tags": ["math", "theory"]
+    },
+    {
+      "id": "p3",
+      "title": "Multi-Agent Cooperation",
+      "status": "Ideas",
+      "description": "Set up two agents with distinct generative models that must share a Markov blanket.",
+      "tags": ["future"]
+    }
+  ]
+}

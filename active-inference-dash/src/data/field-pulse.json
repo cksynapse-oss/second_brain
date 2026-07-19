@@ -1,0 +1,26 @@
+[
+  {
+    "source": "arXiv",
+    "title": "Variational Free Energy and the Laplace Assumption",
+    "date": "2026-06-18",
+    "snippet": "We explore the implications of the Laplace assumption in active inference when scaling to continuous time, demonstrating how standard variational message passing can be adapted.",
+    "tag": "Theory",
+    "color": "var(--amber-node)"
+  },
+  {
+    "source": "Reddit (r/MachineLearning)",
+    "title": "Is anyone using Active Inference for LLM planning?",
+    "date": "2026-06-19",
+    "snippet": "I'm trying to figure out if there's a bridge between Q-learning for LLMs and FEP. It seems like the expected free energy formulation naturally handles exploration.",
+    "tag": "Discussion",
+    "color": "var(--copper-thread)"
+  },
+  {
+    "source": "PubMed",
+    "title": "Deep Active Inference in Computational Psychiatry",
+    "date": "2026-06-15",
+    "snippet": "A novel framework applying deep active inference to model aberrant salience in schizophrenia.",
+    "tag": "Application",
+    "color": "var(--graph-message)"
+  }
+]

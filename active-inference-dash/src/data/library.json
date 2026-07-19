@@ -1,0 +1,5 @@
+[
+  { "id": 1, "title": "Active Inference: The Free Energy Principle in Mind, Brain, and Behavior", "type": "Book", "authors": "Parr, Pezzulo, Friston", "year": 2022, "tags": ["fundamentals", "theory"], "url": "https://raw.githubusercontent.com/mozilla/pdf.js/ba2edeae/web/compressed.tracemonkey-pldi-09.pdf" },
+  { "id": 2, "title": "pymdp: A Python library for active inference in discrete state spaces", "type": "Repo", "authors": "Heins et al.", "year": 2022, "tags": ["code", "discrete"], "url": "https://raw.githubusercontent.com/mozilla/pdf.js/ba2edeae/web/compressed.tracemonkey-pldi-09.pdf" },
+  { "id": 3, "title": "Deep Active Inference Agents Using Monte-Carlo Methods", "type": "Paper", "authors": "Fountas et al.", "year": 2020, "tags": ["deep-learning", "continuous"], "url": "https://raw.githubusercontent.com/mozilla/pdf.js/ba2edeae/web/compressed.tracemonkey-pldi-09.pdf" }
+]

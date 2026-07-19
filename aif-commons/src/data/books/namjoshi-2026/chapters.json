@@ -1,0 +1,110 @@
+[
+  {
+    "book": "namjoshi-2026",
+    "title": "Fundamentals of Active Inference",
+    "subtitle": "Principles, Algorithms, and Applications of the Free Energy Principle for Engineers",
+    "authors": ["Sanjeev V. Namjoshi"],
+    "year": 2026,
+    "publisher": "MIT Press",
+    "field": "AIF Engineering",
+    "coverColor": "#D97706",
+    "chapters": [
+      {
+        "index": 1,
+        "title": "Introduction to the Free Energy Principle",
+        "concepts": ["Free Energy Principle", "Surprisal", "Markov Blanket", "Non-Equilibrium Steady State"],
+        "key_equations": ["F = E_Q[ln Q(s) - ln P(o,s)]"],
+        "key_papers": ["Friston 2010 — The free-energy principle: a unified brain theory?"],
+        "summary": "Establishes the core motivation: why do biological systems persist? Introduces surprisal minimization as the answer."
+      },
+      {
+        "index": 2,
+        "title": "Bayesian Inference and Generative Models",
+        "concepts": ["Generative Model", "Prior Belief", "Posterior Belief", "KL Divergence", "Variational Inference"],
+        "key_equations": ["Q*(s) = argmin_Q D_KL[Q(s)||P(s|o)]"],
+        "key_papers": ["Friston 2003 — Learning and inference in the brain"],
+        "summary": "Builds the mathematical foundation. Introduces Bayesian inference as the unifying framework and the generative model as its implementation."
+      },
+      {
+        "index": 3,
+        "title": "Variational Free Energy",
+        "concepts": ["Variational Free Energy", "Variational Inference", "KL Divergence", "Surprisal"],
+        "key_equations": ["F = D_KL[Q(s)||P(s|o)] - ln P(o) ≥ -ln P(o)"],
+        "key_papers": ["Friston et al. 2007 — Variational free energy and the Laplace approximation"],
+        "summary": "The core chapter. Shows that minimizing F simultaneously performs perception (reducing KL) and maximizes model evidence."
+      },
+      {
+        "index": 4,
+        "title": "Discrete State-Space Models",
+        "concepts": ["A Matrix", "B Matrix", "C Matrix", "D Matrix", "Policy", "Generative Model"],
+        "key_equations": ["A = P(o|s)", "B = P(s'|s,a)"],
+        "key_papers": ["Friston et al. 2017 — Active inference and learning"],
+        "summary": "Introduces the POMDP formulation with A/B/C/D matrices — the practical building blocks for engineering discrete AIF agents."
+      },
+      {
+        "index": 5,
+        "title": "Expected Free Energy and Action",
+        "concepts": ["Expected Free Energy", "Epistemic Value", "Pragmatic Value", "Policy", "Softmax Precision"],
+        "key_equations": ["G(π) = D_KL[Q(θ|π)||P(θ)] + E_Q[H[P(o|s,θ)]]"],
+        "key_papers": ["Friston et al. 2015 — Active inference and epistemic value"],
+        "summary": "The pivotal chapter: how agents select actions by minimizing expected free energy, decomposed into exploration and exploitation."
+      },
+      {
+        "index": 6,
+        "title": "Active Inference in Practice with pymdp",
+        "concepts": ["pymdp", "A Matrix", "B Matrix", "Expected Free Energy", "Active Inference"],
+        "key_equations": [],
+        "key_papers": ["Heins et al. 2022 — pymdp: A Python library for active inference in discrete state spaces"],
+        "summary": "Hands-on implementation chapter. Builds AIF agents in Python using the pymdp library."
+      },
+      {
+        "index": 7,
+        "title": "Continuous State-Space Models",
+        "concepts": ["Generalized Coordinates", "Langevin Dynamics", "Variational Free Energy", "Predictive Coding"],
+        "key_equations": ["dx = -∂_x F dt + dW"],
+        "key_papers": ["Friston 2008 — Hierarchical models in the brain"],
+        "summary": "Extends to continuous time. Introduces generalized coordinates and DEM as the continuous-state analog to discrete POMDP models."
+      },
+      {
+        "index": 8,
+        "title": "Hierarchical Models and Predictive Coding",
+        "concepts": ["Hierarchical Inference", "Predictive Coding", "Precision", "Posterior Belief"],
+        "key_equations": ["ε_i = o_i - μ̂(s_i)", "ε_{i+1} = s_i - μ̂(s_{i+1})"],
+        "key_papers": ["Friston 2005 — A theory of cortical responses"],
+        "summary": "Connects variational inference to cortical architecture. Predictive coding is the neural implementation of hierarchical free energy minimization."
+      },
+      {
+        "index": 9,
+        "title": "Learning and Precision Weighting",
+        "concepts": ["Precision", "Softmax Precision", "Prior Belief", "Generative Model"],
+        "key_equations": ["Π = Σ^{-1}"],
+        "key_papers": ["Friston et al. 2016 — Active inference and learning"],
+        "summary": "How agents learn: updating generative model parameters. Precision as the neural correlate of attention and uncertainty."
+      },
+      {
+        "index": 10,
+        "title": "Multi-Agent and Social Active Inference",
+        "concepts": ["Active Inference", "Generative Model", "Expected Free Energy", "Policy"],
+        "key_equations": [],
+        "key_papers": ["Friston et al. 2023 — Shared generative models"],
+        "summary": "Extension to groups of agents with shared generative models — the basis for collective intelligence under the FEP."
+      },
+      {
+        "index": 11,
+        "title": "Applications: Robotics and Control",
+        "concepts": ["Active Inference", "Expected Free Energy", "Pragmatic Value", "Allostasis"],
+        "key_equations": [],
+        "key_papers": ["Pezzulo et al. 2015 — Active inference, homeostatic regulation"],
+        "summary": "Engineering applications. Shows how AIF subsumes classical control theory and provides a unified framework for autonomous systems."
+      },
+      {
+        "index": 12,
+        "title": "Psychiatric and Clinical Applications",
+        "concepts": ["Active Inference", "Precision", "Hierarchical Inference", "Interoception", "Allostasis"],
+        "key_equations": [],
+        "key_papers": ["Friston et al. 2014 — Active inference and agency"],
+        "summary": "AIF as a theory of mental illness: aberrant precision, failed inference, and therapeutic interventions framed as generative model repair."
+      }
+    ]
+  }
+]

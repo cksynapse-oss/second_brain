@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-07-15",
+    "title": "IWAI 2026",
+    "type": "Conference",
+    "description": "International Workshop on Active Inference"
+  },
+  {
+    "date": "2026-06-25",
+    "title": "Active Inference Institute Roundtable",
+    "type": "Community",
+    "description": "Monthly discussion on applied cybernetics."
+  },
+  {
+    "date": "2026-08-01",
+    "title": "NeurIPS Abstract Submission",
+    "type": "Deadline",
+    "description": "Deadline for submitting preliminary abstracts to NeurIPS."
+  }
+]

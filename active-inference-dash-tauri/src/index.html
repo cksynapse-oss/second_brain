@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Active Inference Workspace</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./styles/variables.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/nodes.css" />
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Layer 1: Internal State (Deep Work Core) -->
+      <section id="layer-core" class="markov-border">
+        <div class="section-header">
+          <span>L1: Deep Work Core</span>
+          <span class="status-dot"></span>
+        </div>
+        <div class="panel">
+          <h3>Active Projects</h3>
+          <p class="placeholder-text">Project canvas loads here...</p>
+        </div>
+      </section>
+
+      <!-- Layer 2: Epistemic Engine (Markov Blanket) -->
+      <section id="layer-epistemic" class="markov-border active">
+        <header style="position: absolute; top: 24px; left: 24px; z-index: 10;">
+          <div class="section-header">
+            <span>L2: Epistemic Engine</span>
+          </div>
+          <h2 style="color: var(--copper-bright)">Skill Graph</h2>
+        </header>
+        <div id="d3-container" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+          <p class="placeholder-text">Graph visualization canvas...</p>
+        </div>
+      </section>
+
+      <!-- Layer 3: Sensory Feed (External Environment) -->
+      <section id="layer-sensory" class="markov-border">
+        <div class="section-header">
+          <span>L3: Sensory Feed</span>
+        </div>
+        <div class="panel">
+          <h3 style="color: var(--amber-node)">Field Pulse</h3>
+          <p class="placeholder-text">Awaiting sensory influx...</p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

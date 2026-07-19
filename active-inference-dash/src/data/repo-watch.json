@@ -1,0 +1,23 @@
+[
+  {
+    "name": "infer-actively/pymdp",
+    "stars": 450,
+    "lastActivity": "2 hours ago",
+    "latestCommit": "pymdp/pull/42: Add continuous state space support",
+    "issues": 12
+  },
+  {
+    "name": "ReactiveBayes/RxInfer.jl",
+    "stars": 820,
+    "lastActivity": "1 day ago",
+    "latestCommit": "Fix message passing bug in Beta distribution",
+    "issues": 5
+  },
+  {
+    "name": "ActiveInferenceInstitute/CEREBRUM",
+    "stars": 120,
+    "lastActivity": "3 days ago",
+    "latestCommit": "Update curriculum syllabus",
+    "issues": 2
+  }
+]

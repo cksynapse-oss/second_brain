@@ -1,0 +1,138 @@
+#reader-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--basalt-deepest);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+#reader-modal.hidden {
+  display: none !important;
+}
+
+#reader-header {
+  height: 60px;
+  background-color: var(--basalt-slab);
+  border-bottom: 2px solid var(--copper-thread);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+#reader-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--copper-flare);
+}
+
+#reader-close {
+  background: transparent;
+  border: 1px solid var(--basalt-edge);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+#reader-close:hover {
+  background: var(--basalt-edge);
+  color: var(--text-primary);
+}
+
+#reader-content {
+  flex-grow: 1;
+  position: relative;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  background-color: #1a1a20;
+}
+
+#pdf-canvas-container {
+  position: relative;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  background: white; /* PDF pages are usually white */
+}
+
+#pdf-canvas {
+  display: block;
+}
+
+.floating-note-pin {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-color: var(--amber-node);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--amber-glow);
+  z-index: 10;
+  transition: transform 0.2s;
+}
+
+.floating-note-pin:hover {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+.floating-note-editor {
+  position: absolute;
+  background-color: rgba(20, 20, 25, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--amber-node);
+  border-radius: 8px;
+  padding: 16px;
+  width: 300px;
+  z-index: 100;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.floating-note-editor textarea {
+  width: 100%;
+  height: 100px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  resize: none;
+  outline: none;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.floating-note-editor .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.floating-note-editor button {
+  background: transparent;
+  border: 1px solid var(--basalt-edge);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.floating-note-editor button.save {
+  border-color: var(--amber-node);
+  color: var(--amber-glow);
+}
+
+.floating-note-editor button:hover {
+  background: var(--basalt-edge);
+}

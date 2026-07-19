@@ -1,0 +1,46 @@
+/* D3 Graph Styles */
+.node {
+  cursor: pointer;
+  stroke: var(--basalt-deepest);
+  stroke-width: 2px;
+  transition: r 0.2s ease, fill 0.2s ease, filter 0.2s ease;
+}
+
+.node.mastered {
+  fill: var(--amber-glow);
+  filter: drop-shadow(0 0 8px rgba(245, 210, 128, 0.6));
+}
+
+.node.in-progress {
+  fill: var(--amber-node);
+  filter: drop-shadow(0 0 4px rgba(197, 154, 62, 0.4));
+}
+
+.node.unexplored {
+  fill: var(--basalt-edge);
+}
+
+.node:hover {
+  stroke: var(--copper-bright);
+  stroke-width: 3px;
+}
+
+.link {
+  stroke: var(--graph-message);
+  stroke-opacity: 0.6;
+  transition: stroke 0.2s ease, stroke-opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.link.active {
+  stroke: var(--copper-bright);
+  stroke-opacity: 1;
+  stroke-width: 2px;
+  animation: linkPulse 2s infinite ease-in-out;
+}
+
+text.node-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--text-secondary);
+  pointer-events: none;
+}

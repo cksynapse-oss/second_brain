@@ -32,10 +32,10 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # ── OpenAI ────────────────────────────────────────────────────────────
-    openai_api_key: SecretStr = Field(
+    # ── Gemini ────────────────────────────────────────────────────────────
+    gemini_api_key: SecretStr = Field(
         ...,
-        description="OpenAI API key. Wrapped in SecretStr so it never appears in logs or repr.",
+        description="Gemini API key. Wrapped in SecretStr so it never appears in logs or repr.",
     )
 
     # ── Twilio (WhatsApp Sandbox) ─────────────────────────────────────────
@@ -96,12 +96,12 @@ class Settings(BaseSettings):
     )
 
     # ── Models ────────────────────────────────────────────────────────────
-    whisper_model: str = Field(default="whisper-1")
-    embedding_model: str = Field(default="text-embedding-3-large")
-    embedding_dimensions: int = Field(default=3072, ge=1)
-    cleanup_model: str = Field(default="gpt-4o-mini")
-    extraction_model: str = Field(default="gpt-4o-mini")
-    reason_model: str = Field(default="gpt-4o")
+    transcription_model: str = Field(default="gemini-1.5-flash")
+    embedding_model: str = Field(default="gemini-embedding-2")
+    embedding_dimensions: int = Field(default=768, ge=1)
+    cleanup_model: str = Field(default="gemini-1.5-flash")
+    extraction_model: str = Field(default="gemini-1.5-flash")
+    reason_model: str = Field(default="gemini-1.5-pro")
 
     # ── Logging ───────────────────────────────────────────────────────────
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = Field(

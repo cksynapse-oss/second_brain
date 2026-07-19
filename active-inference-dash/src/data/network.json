@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {"id": "Active Inference", "group": 1, "val": 20},
+    {"id": "Free Energy Principle", "group": 1, "val": 25},
+    {"id": "Markov Blanket", "group": 1, "val": 15},
+    {"id": "Expected Free Energy", "group": 1, "val": 15},
+    {"id": "Variational Free Energy", "group": 1, "val": 15},
+    {"id": "Bayesian Mechanics", "group": 1, "val": 10},
+    {"id": "Epistemic Value", "group": 1, "val": 10},
+    {"id": "Pragmatic Value", "group": 1, "val": 10},
+    {"id": "Generative Model", "group": 1, "val": 15},
+    {"id": "Predictive Coding", "group": 1, "val": 12},
+    
+    {"id": "Karl Friston", "group": 2, "val": 20},
+    {"id": "Thomas Parr", "group": 2, "val": 12},
+    {"id": "Giovanni Pezzulo", "group": 2, "val": 12},
+    {"id": "Conor Heins", "group": 2, "val": 8},
+    {"id": "Lancelot Da Costa", "group": 2, "val": 8},
+    {"id": "Maxwell Ramstead", "group": 2, "val": 10},
+    {"id": "Beren Millidge", "group": 2, "val": 8},
+    
+    {"id": "pymdp", "group": 3, "val": 10},
+    {"id": "RxInfer.jl", "group": 3, "val": 10},
+    {"id": "ForneyLab.jl", "group": 3, "val": 8},
+    {"id": "ActiveInference.jl", "group": 3, "val": 6}
+  ],
+  "links": [
+    {"source": "Karl Friston", "target": "Free Energy Principle", "value": 5},
+    {"source": "Karl Friston", "target": "Active Inference", "value": 5},
+    {"source": "Karl Friston", "target": "Markov Blanket", "value": 4},
+    {"source": "Karl Friston", "target": "Predictive Coding", "value": 4},
+    
+    {"source": "Thomas Parr", "target": "Active Inference", "value": 4},
+    {"source": "Thomas Parr", "target": "Expected Free Energy", "value": 3},
+    
+    {"source": "Giovanni Pezzulo", "target": "Active Inference", "value": 4},
+    {"source": "Giovanni Pezzulo", "target": "Generative Model", "value": 3},
+    
+    {"source": "Maxwell Ramstead", "target": "Markov Blanket", "value": 4},
+    {"source": "Maxwell Ramstead", "target": "Bayesian Mechanics", "value": 4},
+    
+    {"source": "Conor Heins", "target": "pymdp", "value": 5},
+    {"source": "Beren Millidge", "target": "Expected Free Energy", "value": 3},
+    {"source": "Lancelot Da Costa", "target": "Bayesian Mechanics", "value": 3},
+    
+    {"source": "Free Energy Principle", "target": "Variational Free Energy", "value": 5},
+    {"source": "Free Energy Principle", "target": "Markov Blanket", "value": 5},
+    {"source": "Active Inference", "target": "Expected Free Energy", "value": 5},
+    {"source": "Active Inference", "target": "Generative Model", "value": 5},
+    {"source": "Expected Free Energy", "target": "Epistemic Value", "value": 4},
+    {"source": "Expected Free Energy", "target": "Pragmatic Value", "value": 4},
+    
+    {"source": "pymdp", "target": "Active Inference", "value": 3},
+    {"source": "RxInfer.jl", "target": "Active Inference", "value": 3},
+    {"source": "RxInfer.jl", "target": "Generative Model", "value": 2},
+    {"source": "ForneyLab.jl", "target": "Variational Free Energy", "value": 2}
+  ]
+}
